@@ -110,7 +110,7 @@ def recover_last_layer_orientations(
     count = len(included)
     weights, linear = solution[:count], solution[count : count + h.shape[1]]
     weight_norm = np.linalg.norm(weights, axis=1)
-    decisive = weight_norm > _NEGLIGIBLE_WEIGHT * (1.0 + float(weight_norm.max(initial=0.0)))
+    decisive = weight_norm > _NEGLIGIBLE_WEIGHT * (1.0 + float(np.max(weight_norm, initial=0.0)))
     if not decisive.any():
         return OrientationResult(unresolved.flipped, unresolved.status, evidence, fit_error, None)
 
