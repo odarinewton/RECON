@@ -18,7 +18,7 @@ Every supported activation obeys `sigma(-z) = scale * sigma(z) + shift * z + off
 | tanh | gauge 300 | n/a | gauge 300 | n/a |
 | sigmoid | gauge 300 | n/a | gauge 300 | n/a |
 
-Zero wrong verdicts in 1,800 teacher-activation trials per shape pair. Unjudged units are mostly one-sided on the sampled domain (always on or always off), for which the data cannot distinguish the orientations; the rest had too little isolated evidence.
+Zero wrong verdicts in 1,800 units per teacher shape (300 teacher-activation trials, 50 seeds × 6 activations). Unjudged units are mostly one-sided on the sampled domain (always on or always off), for which the data cannot distinguish the orientations; the rest had too little isolated evidence.
 
 ## What went wrong on the way
 An earlier version dropped units active on fewer than 8 samples as "dead". Such a unit is not exactly linear on the data, so the fit was misspecified and produced wrong verdicts for neighbouring units (2 on ReLU, up to 30 on softplus). Fixed by fitting every unit that is not exactly linear on the data, refusing any verdict when the fit is inexact, and gating verdicts on measured evidence.
