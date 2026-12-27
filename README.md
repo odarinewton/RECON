@@ -1,5 +1,7 @@
 # RECON
 
+[![CI](https://github.com/odarinewton/RECON/actions/workflows/ci.yml/badge.svg)](https://github.com/odarinewton/RECON/actions/workflows/ci.yml)
+
 **Relational Reconstruction of Neural Networks**: rebuild a black-box model from its answers.
 
 RECON is a research framework and a Python library. As software, it takes a function you can only call (a model behind an API, a legacy scoring routine, a vendor library), asks it carefully chosen questions, and builds a verified, inspectable copy, reporting how closely the copy matches and where it cannot tell. As science, it studies whether a model's behaviour, observed through controlled input-output queries, can constrain a functionally similar candidate model, under stated assumptions and with evidence in place of claims.
