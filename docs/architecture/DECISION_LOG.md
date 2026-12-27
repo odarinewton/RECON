@@ -43,3 +43,15 @@
 ## ADR-0011 — H1 split into fixed-data (H1a) and adaptive (H1b) hypotheses
 
 **Status:** Accepted. MVP 2.1 gave no support to the all-pairs graph over fixed data, while adaptive local relations reconstructed one-hidden-layer ReLU functions to float precision. The hypotheses are separated so neither result is used for the other. Neither is established; see the H1b experiment plan for the controls required.
+
+## ADR-0012 — Apache-2.0, held personally
+
+**Status:** Accepted by the repository owner. RECON is a personal project, so the copyright holder is the owner (`odarinewton`), not a company.
+
+**Why Apache-2.0.** It grants an explicit patent licence from contributors and ends it for anyone who sues over the code, which matters for model-extraction research that could touch patentable methods; MIT is silent on patents. It is permissive, so researchers and companies can replicate and build on the work without legal friction. One licence covers the Python, Rust and TypeScript parts.
+
+**Alternatives considered.** MIT: simpler but no patent grant. AGPL or other copyleft: would block closed commercial reuse, but also deter adoption, and only pays off with commercial relicensing, which would need contributor agreements from the start. Responsible-AI (OpenRAIL) licences: not open source and hard to enforce.
+
+**Notes.** A licence cannot require citation of experiment records; the README asks for it as a request. Docs and recorded results are under the same licence; a separate CC-BY-4.0 grant for them was discussed and not adopted. Not legal advice: have a lawyer confirm before any commercial reliance.
+
+**History.** The repository was created with an MIT `LICENSE`. The project's earlier `LICENSE` was a short notice, not the full Apache text. Both were replaced by the unmodified Apache-2.0 text.

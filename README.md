@@ -126,4 +126,4 @@ On Windows, activate the environment with `.venv\\Scripts\\activate`.
 
 ## License
 
-Apache-2.0. Scientific results and benchmark claims should cite the relevant experiment record and version, not merely the package name.
+Apache-2.0, Copyright 2026 odarinewton; see `LICENSE`, `NOTICE` and ADR-0012. Scientific results and benchmark claims should cite the relevant experiment record and version, not merely the package name.
