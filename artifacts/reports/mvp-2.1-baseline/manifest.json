@@ -1,0 +1,88 @@
+{
+  "methods": [
+    "direct",
+    "relational",
+    "combined",
+    "centred",
+    "affine",
+    "nearest_neighbour"
+  ],
+  "oracle_id": "synthetic-trig-2x2-v1",
+  "schema_version": "1.0",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "software": {
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "recon": "0.2.0",
+    "source_sha256": "3ba7f6f37e07df6a3bf0e0296afe388eadcc25c6bc7995911359c95eff81614a"
+  },
+  "spec": {
+    "activation": "tanh",
+    "epochs": 2500,
+    "evaluation_count": 512,
+    "layer_sizes": [
+      2,
+      24,
+      24,
+      2
+    ],
+    "learning_rate": 0.01,
+    "max_pairs": 2000,
+    "relation_weight": 1.0,
+    "train_count": 256
+  },
+  "split_hashes": {
+    "0": [
+      "cbb92a3baab64f5f78aab50a1ef2452ee1cbfa3748831d285c8e53d3562a15cf",
+      "a3fd302c730807c06e6652fc227401a7bdd513c53e43dda92b6efe94e9149d4b"
+    ],
+    "1": [
+      "9f61d7779912b0c9c882756f50ddd78d6b6122595e04b4269cbdb3bc3e3c0ea5",
+      "7fa270cadfa3f0fec6b7660a345c0f682ffbc30cd248d35b2a4ad04f1825d992"
+    ],
+    "2": [
+      "9f10ba49ca1a1a560e8c1b7b46cf31be2af22a2bba595ff2bc9b68be3be02e7e",
+      "8278b4bbb963003895e017dadd2282ec66abae3bf663faf7a6298e7527b8b26d"
+    ],
+    "3": [
+      "c797c588278171adaba4c58373e1aa90efbf698ab6fcaa4b925f8120fab980cb",
+      "e70b814922bafa66c5dd8906c39f56d9b990ad8f6843b4f8d69a720015cf17be"
+    ],
+    "4": [
+      "dbfa3680ab6691e35567af62e06d898704aa96f828c97079e9b12ec2bbd69f20",
+      "796eb2d20f36e7fed5aee406a02248ae6512fa1701717fb6408484a258eb42a1"
+    ],
+    "5": [
+      "ae10c5b2700939966768e79fd9edc554ced3d30d2de79d5f767df25ae829489d",
+      "e6b4a0ee5d3431d3ceacecea66d500a2c859545368c964e7746483948bd7f908"
+    ],
+    "6": [
+      "0e81b514658c539403f0c0101a83ca6e7e51833b09e7f377caa127c519dbf4af",
+      "8daf2c214a3ecfa54c1e88c2c538272bca0944f7c239354464978b3e4a2cc17d"
+    ],
+    "7": [
+      "f3b0e86fdebb3a1e252c8592f568a9b11c2e83bae50b1a92662d09da6b62d20e",
+      "89fcd11efd29605457a1ab137716eb6881f06d19584ee8ced5ac3d59472806f5"
+    ],
+    "8": [
+      "d38b65aea1a1b952a50bb714fec5bd537556967ea6b1aa89af90fe6afb4599f0",
+      "2e0d7b1eaa3b31383797f8618459d48227a4fba781db291008fff8f252244328"
+    ],
+    "9": [
+      "d82396db02fa69d87adb180a583dd1b8b53a8c92fe372feff39b8db9326fe622",
+      "c765a5efc11d7916307d6c39c5a676d056f3b91a1c8ba40398c33822791e40a9"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+import json
+
+import numpy as np
+import pytest
+
+from recon.experiments.manifest import BenchmarkSpec, ExperimentManifest
+from recon.experiments.oracle import make_split
+from recon.experiments.report import render_report
+from recon.experiments.runner import build_manifest, replay, run_trials, write_run
+from recon.experiments.statistics import summarise
+
+SPEC = BenchmarkSpec(
+    train_count=16, evaluation_count=20, epochs=15, layer_sizes=(2, 4, 2), max_pairs=30
+)
+METHODS = ("direct", "relational", "affine", "nearest_neighbour")
+
+
+@pytest.fixture(scope="module")
+def run():
+    manifest = build_manifest(SPEC, METHODS, (1, 2))
+    return manifest, run_trials(manifest)
+
+
+def test_manifest_round_trip_and_unknown_major_version(run):
+    manifest, _ = run
+    data = json.loads(json.dumps(manifest.to_dict()))
+    assert ExperimentManifest.from_dict(data) == manifest
+    with pytest.raises(ValueError, match="schema_version"):
+        ExperimentManifest.from_dict({**data, "schema_version": "2.0"})
+
+
+def test_pairs_are_never_counted_as_oracle_queries(run):
+    _, trials = run
+    for trial in trials:
+        assert trial.oracle_queries == SPEC.train_count
+        assert trial.unique_relation_pairs <= trial.relation_pair_draws
+        assert (trial.relation_pair_draws > 0) == (trial.method == "relational")
+
+
+def test_persisted_run_replays_and_detects_tampering(run, tmp_path):
+    manifest, trials = run
+    directory = tmp_path / "run"
+    write_run(directory, manifest, trials, render_report(manifest, trials))
+    assert replay(directory) == ()
+    with pytest.raises(FileExistsError):
+        write_run(directory, manifest, trials, "")
+    results = json.loads((directory / "results.json").read_text())
+    results["trials"][0]["evaluation_mse"] *= 1.1
+    (directory / "results.json").write_text(json.dumps(results))
+    assert len(replay(directory)) == 1
+
+
+def test_split_is_deterministic_and_independent_of_initialisation_stream():
+    first = make_split(seed=23, train_count=8, evaluation_count=8)
+    again = make_split(seed=23, train_count=8, evaluation_count=8)
+    assert first.train_hash == again.train_hash != first.evaluation_hash
+    shared = np.random.default_rng(23).uniform(-1.5, 1.5, (8, 2))
+    assert not np.allclose(first.train_x, shared)
+
+
+def test_summary_of_one_seed_reports_no_interval():
+    summary = summarise([0.5])
+    assert summary.std is None and summary.ci_low is None

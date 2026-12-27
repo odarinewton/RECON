@@ -1,0 +1,35 @@
+# Experiments module
+
+## Purpose
+Provide reproducible orchestration and controlled reference experiments. It connects stages but does not own their mathematics.
+
+## Current implementation
+`affine_baseline.py` implements two transparent least-squares baselines for the first mathematical control:
+
+- direct affine fitting from absolute input-output observations;
+- affine slope fitting from pairwise secants, with optional absolute anchor to recover the bias.
+
+These functions are experimental comparators, not the proposed nonlinear RECON inference engine. The complete directed edge set contains dependent differences; edge count must not be mistaken for the number of independent oracle observations. The module reports design rank and condition number but does not estimate statistical uncertainty.
+
+## Benchmark runs
+
+| File | Responsibility |
+|---|---|
+| `oracle.py` | Synthetic oracle, disjoint splits, split hashes |
+| `manifest.py` | Versioned run description and software identity |
+| `methods.py` | Registry of methods that consume the same split |
+| `statistics.py` | Spread and bootstrap intervals across seeds |
+| `runner.py` | Run, aggregate, persist without overwriting, replay |
+| `report.py` | Markdown rendering only |
+
+Failure modes: unknown method, oracle or manifest major version, split hash mismatch, existing output directory. To add a method, register it in `methods.py`.
+
+## Manifest contents
+The current manifest records the spec, methods, seeds, oracle ID, split hashes, package and source hashes, Python, NumPy and platform. Representation versions, graph policy, dependency lock and hardware are not yet recorded. The target list is:
+Code version, dependency lock, oracle metadata, query policy, representation versions, dataset/split hashes, graph policy, candidate family, estimator config, seeds, hardware, metrics and artifact checksums.
+
+## Interaction
+Calls public interfaces of observation, representation, relations, inference, architecture, compiler and validation. It may persist artifacts through a storage adapter. Scientific modules must not import this orchestration layer.
+
+## Reproducibility
+A run is uniquely identified by its configuration and source artifacts. Re-running a configuration should either reproduce results within declared tolerances or record the source of nondeterminism.

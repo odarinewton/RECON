@@ -1,0 +1,45 @@
+# Architecture decision log
+
+## ADR-0001 — Python reference implementation
+
+**Status:** Accepted. Python is the first reference implementation because the research workload depends on numerical experimentation and scientific ecosystem integration. This is not a claim that Python is optimal for every runtime component.
+
+## ADR-0002 — Rust as an optional conforming kernel
+
+**Status:** Accepted in principle; not yet integrated. Rust may accelerate measured bottlenecks. It must implement a documented contract and pass shared conformance tests. Python remains the correctness reference until equivalence is demonstrated.
+
+## ADR-0003 — Explicit representations
+
+**Status:** Accepted. Raw inputs/outputs and numerical representations are distinct types. This prevents accidental interpretation of text embeddings as target hidden activations.
+
+## ADR-0004 — Relation graph is an empirical artifact, not a GNN by definition
+
+**Status:** Accepted. The initial graph stores observations and pairwise secants. No message passing or learned graph network is implied. Any future graph neural network would be a separately specified algorithm and research hypothesis.
+
+## ADR-0005 — Behavioural reconstruction is the default target
+
+**Status:** Accepted. Exact parameter recovery is not a general objective because of non-identifiability. Structural/parameter claims require separate evidence.
+
+## ADR-0006 — Keep inference absent until specified
+
+**Status:** Accepted. Do not ship a nominal inference API that merely performs ordinary fitting while claiming to implement relational inference. The next milestone formalises and tests the comparative estimator.
+
+## ADR-0007 — Independent data streams and final-step selection
+
+**Status:** Accepted. Benchmark inputs come from `SeedSequence` children, so they no longer share a random stream with weight initialisation. `fit_mlp` also evaluates the parameters after the last update. Both change numerical results for a given seed; earlier numbers are not comparable.
+
+## ADR-0008 — Graph-free centred control
+
+**Status:** Accepted. Over a complete graph the squared-error secant loss equals `2n/(n-1)` times the residual variance. The `centred` objective uses `2 * variance` with no pairs. A relational claim must beat it, not only `direct`.
+
+## ADR-0009 — Adaptive extraction is a separate stage
+
+**Status:** Accepted. Query-choosing reconstruction lives in `recon.extraction` and receives an injected `Oracle`, so `inference` keeps its no-query boundary. It is restricted to a declared model class and returns a candidate only after verification.
+
+## ADR-0010 — Activation reflection identities decide what a sign means
+
+**Status:** Accepted. Activations carry an explicit, numerically checked identity `sigma(-z) = scale*sigma(z) + shift*z + offset`. Orientation recovery is written against it, not against ReLU, so one procedure covers the ReLU family, SiLU, softplus, tanh and sigmoid. Where `shift == 0` orientation is a gauge freedom and is reported as one. A verdict is withheld unless the fit reproduces the data exactly and the unit has measurable evidence.
+
+## ADR-0011 — H1 split into fixed-data (H1a) and adaptive (H1b) hypotheses
+
+**Status:** Accepted. MVP 2.1 gave no support to the all-pairs graph over fixed data, while adaptive local relations reconstructed one-hidden-layer ReLU functions to float precision. The hypotheses are separated so neither result is used for the other. Neither is established; see the H1b experiment plan for the controls required.

@@ -1,0 +1,107 @@
+{
+  "architecture": [
+    2,
+    8,
+    1
+  ],
+  "experiment": "one_hidden_relu_extraction",
+  "software": {
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "recon": "0.2.0",
+    "source_sha256": "eb1d7ea3d8f529d0276ec19ac0961364d522a1bc287322145831b5954974939f"
+  },
+  "trials": [
+    {
+      "extraction_mse": 1.6655252435720845e-18,
+      "failure": null,
+      "gradient_fit_mse": 0.0006123847663028179,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 5933,
+      "seed": 0
+    },
+    {
+      "extraction_mse": 1.4136355648941456e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.03769574697911587,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 5091,
+      "seed": 1
+    },
+    {
+      "extraction_mse": 1.2473028740636557e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.005556864238516169,
+      "hidden_units_found": 7,
+      "hidden_units_true": 8,
+      "oracle_queries": 4665,
+      "seed": 2
+    },
+    {
+      "extraction_mse": 1.5308564078901441e-18,
+      "failure": null,
+      "gradient_fit_mse": 0.002287164057830534,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 7917,
+      "seed": 3
+    },
+    {
+      "extraction_mse": 2.1213042136805933e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.000452901448005799,
+      "hidden_units_found": 7,
+      "hidden_units_true": 8,
+      "oracle_queries": 7501,
+      "seed": 4
+    },
+    {
+      "extraction_mse": 2.6177245106981586e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.0008107952654651005,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 4404,
+      "seed": 5
+    },
+    {
+      "extraction_mse": 9.768522410513003e-20,
+      "failure": null,
+      "gradient_fit_mse": 0.011569542648068417,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 4541,
+      "seed": 6
+    },
+    {
+      "extraction_mse": 5.303656690617588e-20,
+      "failure": null,
+      "gradient_fit_mse": 0.005051219771517202,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 5617,
+      "seed": 7
+    },
+    {
+      "extraction_mse": 3.364248698077193e-09,
+      "failure": null,
+      "gradient_fit_mse": 0.0008840112943684997,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 10032,
+      "seed": 8
+    },
+    {
+      "extraction_mse": 8.168461692071814e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.0011939438650471726,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 4522,
+      "seed": 9
+    }
+  ]
+}
