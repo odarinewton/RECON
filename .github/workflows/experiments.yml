@@ -1,8 +1,12 @@
 name: Experiments
 
-# Manual runs of the longer benchmarks on GitHub's runners. Results are committed to a
-# new branch `results/<run id>`; nothing is pushed to main.
+# Longer benchmarks on GitHub's runners. Start one either from the Actions tab, or by
+# pushing a branch named `run/<anything>` whose commit contains experiments/run.json
+# ({"sizes": [...], "seeds": [...]}). Results are committed to a new branch
+# `results/<run id>`; nothing is pushed to main.
 on:
+  push:
+    branches: ["run/**"]
   workflow_dispatch:
     inputs:
       sizes:
@@ -20,9 +24,6 @@ jobs:
     name: Two-hidden-layer extraction
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      SIZES: ${{ inputs.sizes }}
-      SEEDS: ${{ inputs.seeds }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -30,6 +31,17 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -e .
+      - name: Resolve the request
+        env:
+          INPUT_SIZES: ${{ inputs.sizes }}
+          INPUT_SEEDS: ${{ inputs.seeds }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python scripts/read_run_request.py >> "$GITHUB_ENV"
+          else
+            echo "SIZES=$INPUT_SIZES" >> "$GITHUB_ENV"
+            echo "SEEDS=$INPUT_SEEDS" >> "$GITHUB_ENV"
+          fi
       - name: Run
         run: |
           name="deep-$(echo "$SIZES" | tr ' ' '-')"
