@@ -1,0 +1,153 @@
+{
+  "architecture": [
+    5,
+    6,
+    6,
+    1
+  ],
+  "experiment": "two_hidden_layer_relu_extraction",
+  "software": {
+    "blas": "scipy-openblas 0.3.34.481.7",
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "recon": "0.2.0",
+    "source_sha256": "1006d24fcc27837df6b2d48dd43974175225f4d3b0c7b80de80b8d5cefcebaa0"
+  },
+  "trials": [
+    {
+      "failure": "verification failed: max error 7.843e-01; 6 first-layer and 4 second-layer units found, 2 free coordinates fitted from values (rms 1.6e-10), 0 inconsistent components; 440 lines and 74776 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 0
+    },
+    {
+      "failure": "verification failed: max error 2.648e-01; 6 first-layer and 0 second-layer units found, 0 free coordinates fitted from values (rms 0.0e+00), 1 inconsistent components; 440 lines and 74667 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 1
+    },
+    {
+      "failure": null,
+      "found_layers": [
+        6,
+        5
+      ],
+      "heldout_max_error": 0.010736552138657984,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": 53402,
+      "seed": 2
+    },
+    {
+      "failure": "verification failed: max error 4.929e-01; 5 first-layer and 4 second-layer units found, 10 free coordinates fitted from values (rms 3.5e-10), 0 inconsistent components; 440 lines and 60562 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 3
+    },
+    {
+      "failure": "verification failed: max error 8.705e-01; 6 first-layer and 0 second-layer units found, 0 free coordinates fitted from values (rms 0.0e+00), 1 inconsistent components; 440 lines and 77751 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 4
+    },
+    {
+      "failure": "verification failed: max error 2.062e-01; 6 first-layer and 2 second-layer units found, 9 free coordinates fitted from values (rms 9.4e-03), 1 inconsistent components; 440 lines and 71176 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 5
+    },
+    {
+      "failure": "verification failed: max error 5.756e-01; 6 first-layer and 5 second-layer units found, 12 free coordinates fitted from values (rms 6.2e-02), 1 inconsistent components; 440 lines and 102622 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 6
+    },
+    {
+      "failure": "verification failed: max error 1.435e-01; 6 first-layer and 3 second-layer units found, 18 free coordinates fitted from values (rms 2.0e-02), 1 inconsistent components; 440 lines and 73135 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 7
+    },
+    {
+      "failure": "verification failed: max error 3.257e-02; 6 first-layer and 4 second-layer units found, 3 free coordinates fitted from values (rms 4.3e-10), 0 inconsistent components; 440 lines and 76408 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 8
+    },
+    {
+      "failure": "verification failed: max error 8.467e-02; 5 first-layer and 10 second-layer units found, 43 free coordinates fitted from values (rms 8.4e-03), 1 inconsistent components; 440 lines and 74314 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        5,
+        6,
+        6,
+        1
+      ],
+      "oracle_queries": null,
+      "seed": 9
+    }
+  ]
+}
