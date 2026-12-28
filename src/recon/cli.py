@@ -14,7 +14,7 @@ from recon.experiments.nonlinear_mlp import run_nonlinear_benchmark
 from recon.experiments.orientation_benchmark import run_orientation_trial
 from recon.experiments.relu_extraction import run_extraction_trial
 from recon.experiments.report import render_report
-from recon.experiments.runner import build_manifest, replay, run_trials, write_run
+from recon.experiments.runner import build_manifest, compare_replay, run_trials, write_run
 from recon.extraction.activations import ACTIVATIONS
 
 
@@ -64,8 +64,25 @@ def _compare_command(args: argparse.Namespace) -> int:
 
 
 def _replay_command(args: argparse.Namespace) -> int:
-    mismatches = replay(args.run, relative_tolerance=args.relative_tolerance)
-    print("\n".join(mismatches) if mismatches else "replay matches the recorded run")
+    comparison = compare_replay(args.run)
+    for label, software in (
+        ("recorded", comparison.recorded_software),
+        ("current ", comparison.current_software),
+    ):
+        keys = ("numpy", "blas", "machine", "platform")
+        print(f"{label}: " + ", ".join(f"{k} {software.get(k, '?')}" for k in keys))
+    worst = comparison.worst()
+    if worst is not None:
+        print(
+            f"compared {len(comparison.deviations)} metric values: worst relative deviation "
+            f"{worst.relative:.2e} ({worst.method} seed {worst.seed} {worst.field}), "
+            f"median {comparison.median_relative():.2e}"
+        )
+    print(f"budgets and counts: {len(comparison.exact_mismatches)} mismatches")
+    mismatches = comparison.mismatches(args.relative_tolerance)
+    print("\n".join(mismatches[:20]))
+    verdict = "does not match" if mismatches else "matches the recorded run"
+    print(f"replay {verdict} within relative tolerance {args.relative_tolerance:g}")
     return 1 if mismatches else 0
 
 

@@ -77,3 +77,22 @@ def test_split_hash_ignores_last_bit_output_noise_but_not_real_changes():
     assert with_outputs(1e-13).train_hash == base.train_hash  # libm-level difference
     assert with_outputs(1e-6).train_hash != base.train_hash
     assert with_outputs(0.0, inputs_delta=1e-15).train_hash != base.train_hash
+
+
+def test_replay_comparison_measures_deviation_and_separates_exact_fields(run, tmp_path):
+    from recon.experiments.runner import compare_replay
+
+    manifest, trials = run
+    directory = tmp_path / "run"
+    write_run(directory, manifest, trials, render_report(manifest, trials))
+    results = json.loads((directory / "results.json").read_text())
+    results["trials"][0]["evaluation_mse"] *= 1.1
+    results["trials"][1]["oracle_queries"] += 1
+    (directory / "results.json").write_text(json.dumps(results))
+    comparison = compare_replay(directory)
+    assert len(comparison.exact_mismatches) == 1
+    worst = comparison.worst()
+    assert worst is not None and worst.field == "evaluation_mse"
+    assert 0.08 < worst.relative < 0.10  # |1.0 - 1.1| / 1.1
+    assert comparison.beyond(0.5) == ()
+    assert set(comparison.current_software) >= {"numpy", "blas", "machine"}

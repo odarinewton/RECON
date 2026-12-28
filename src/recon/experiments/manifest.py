@@ -99,8 +99,19 @@ def software_record() -> dict[str, str]:
         "source_sha256": digest.hexdigest(),
         "python": platform.python_version(),
         "numpy": np.__version__,
+        "blas": _blas_description(),
         "platform": platform.platform(),
+        "machine": platform.machine(),
     }
+
+
+def _blas_description() -> str:
+    """Name and version of the BLAS NumPy was built against; informational."""
+    try:
+        blas = np.show_config(mode="dicts")["Build Dependencies"]["blas"]
+        return f"{blas.get('name', 'unknown')} {blas.get('version', '')}".strip()
+    except (KeyError, TypeError, AttributeError):
+        return "unknown"
 
 
 def canonical_json(value: Any) -> str:

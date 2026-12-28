@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import math
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -20,6 +20,7 @@ from recon.experiments.oracle import ORACLE_ID, BenchmarkSplit, make_split
 from recon.experiments.statistics import summarise
 
 REFERENCE_METHOD = "direct"
+_ABSOLUTE_FLOOR = 1e-12
 METRICS = ("train_mse", "evaluation_mse", "evaluation_centred_mse")
 
 
@@ -107,32 +108,81 @@ def write_run(
         (directory / name).write_text(text, encoding="utf-8")
 
 
-def replay(directory: Path, *, relative_tolerance: float = 1e-6) -> tuple[str, ...]:
-    """Rerun a persisted manifest and describe every metric or budget mismatch.
+@dataclass(frozen=True, slots=True)
+class Deviation:
+    """One metric of one trial, recorded against replayed."""
 
-    The default tolerance absorbs floating-point differences between BLAS builds
-    over short runs; pass a looser, declared value when changing platform.
-    """
+    method: str
+    seed: int
+    field: str
+    recorded: float
+    value: float
+
+    @property
+    def relative(self) -> float:
+        difference = abs(self.value - self.recorded)
+        if difference <= _ABSOLUTE_FLOOR:
+            return 0.0
+        return difference / max(abs(self.value), abs(self.recorded))
+
+    def describe(self) -> str:
+        return f"{self.method} seed {self.seed} {self.field}: {self.recorded} != {self.value}"
+
+
+@dataclass(frozen=True, slots=True)
+class ReplayComparison:
+    """Exact-field mismatches (budgets, counts) and metric deviations of a replayed run."""
+
+    exact_mismatches: tuple[str, ...]
+    deviations: tuple[Deviation, ...]
+    recorded_software: Mapping[str, str]
+    current_software: Mapping[str, str]
+
+    def beyond(self, tolerance: float) -> tuple[Deviation, ...]:
+        return tuple(d for d in self.deviations if d.relative > tolerance)
+
+    def worst(self) -> Deviation | None:
+        return max(self.deviations, key=lambda d: d.relative, default=None)
+
+    def median_relative(self) -> float:
+        return float(np.median([d.relative for d in self.deviations])) if self.deviations else 0.0
+
+    def mismatches(self, tolerance: float) -> tuple[str, ...]:
+        return self.exact_mismatches + tuple(d.describe() for d in self.beyond(tolerance))
+
+
+def compare_replay(directory: Path) -> ReplayComparison:
+    """Rerun a persisted manifest and measure how far every metric and budget has moved."""
     manifest = ExperimentManifest.from_dict(
         json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     )
     stored = json.loads((directory / "results.json").read_text(encoding="utf-8"))["trials"]
     expected = {(t["method"], t["seed"]): t for t in stored}
     actual = {(t.method, t.seed): asdict(t) for t in run_trials(manifest)}
+    recorded_software, current_software = manifest.software, software_record()
     if expected.keys() != actual.keys():
-        return ("stored trials do not cover the manifest's methods and seeds",)
-    mismatches = []
-    for key, row in actual.items():
+        message = "stored trials do not cover the manifest's methods and seeds"
+        return ReplayComparison((message,), (), recorded_software, current_software)
+    exact: list[str] = []
+    deviations: list[Deviation] = []
+    for (method, seed), row in actual.items():
         for field, value in row.items():
-            recorded = expected[key][field]
-            same = (
-                math.isclose(value, recorded, rel_tol=relative_tolerance, abs_tol=1e-12)
-                if field in METRICS
-                else value == recorded
-            )
-            if not same:
-                mismatches.append(f"{key[0]} seed {key[1]} {field}: {recorded} != {value}")
-    return tuple(mismatches)
+            recorded = expected[(method, seed)][field]
+            if field in METRICS:
+                deviations.append(Deviation(method, seed, field, recorded, value))
+            elif value != recorded:
+                exact.append(f"{method} seed {seed} {field}: {recorded} != {value}")
+    return ReplayComparison(tuple(exact), tuple(deviations), recorded_software, current_software)
+
+
+def replay(directory: Path, *, relative_tolerance: float = 1e-6) -> tuple[str, ...]:
+    """Describe every budget mismatch and every metric that moved more than the tolerance.
+
+    Training trajectories are chaotic: a last-bit difference between BLAS builds or CPUs
+    grows over thousands of steps, so the strict default holds only on the machine that
+    recorded the run. Across environments use :func:`compare_replay` and a declared tolerance.
+    """
+    return compare_replay(directory).mismatches(relative_tolerance)
 
 
 def _split(spec: BenchmarkSpec, seed: int) -> BenchmarkSplit:
