@@ -21,14 +21,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from recon.contracts.protocols import Oracle
+from recon.extraction.errors import ExtractionError
+from recon.extraction.probe import ProbeSettings, kinks_on_line, measure_jump
 from recon.observation.oracle import CountingOracle
 
 FloatArray = NDArray[np.float64]
 _Unit = tuple[FloatArray, float]  # unit normal and offset of one hyperplane
-
-
-class ExtractionError(RuntimeError):
-    """The oracle's behaviour could not be explained by the declared model class."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +49,17 @@ class ReluExtractionConfig:
     counterexample_lines: int = 40
     max_intervals_per_line: int = 5_000
     query_budget: int | None = None
+
+    def probe(self) -> ProbeSettings:
+        """The line-search and jump-measurement part of these settings."""
+        return ProbeSettings(
+            slope_step=self.slope_step,
+            line_tolerance=self.line_tolerance,
+            minimum_interval=self.minimum_interval,
+            max_intervals_per_line=self.max_intervals_per_line,
+            jacobian_step=self.jacobian_step,
+            side_offset=self.side_offset,
+        )
 
     def __post_init__(self) -> None:
         positive = (
@@ -161,6 +170,7 @@ def _search(
     settings: ReluExtractionConfig,
 ) -> int:
     """Append newly found units; search from `starts` first, then random segments."""
+    probe = settings.probe()
     stale = lines = 0
     while lines < settings.max_lines and (lines < len(starts) or stale < settings.patience):
         origin, end = _sample(rng, 2, dimension, settings.radius)
@@ -170,87 +180,15 @@ def _search(
         direction = (end - origin) / length
         lines += 1
         stale += 1
-        for position in _kinks_on_line(oracle, origin, direction, length, settings):
-            unit = _unit_at(oracle, origin + position * direction, direction, settings)
-            if unit is not None and not _is_known(unit, units, settings.match_tolerance):
+        for position in kinks_on_line(oracle, origin, direction, length, probe):
+            jump = measure_jump(oracle, origin + position * direction, direction, probe)
+            if jump is None:
+                continue
+            unit = (jump.normal, float(-jump.normal @ jump.point))
+            if not _is_known(unit, units, settings.match_tolerance):
                 units.append(unit)
                 stale = 0
     return lines
-
-
-def _kinks_on_line(
-    oracle: CountingOracle,
-    origin: FloatArray,
-    direction: FloatArray,
-    length: float,
-    settings: ReluExtractionConfig,
-) -> list[float]:
-    """Locate slope changes of t -> f(origin + t * direction) for t in [0, length]."""
-    step = settings.slope_step
-
-    def value_and_slope(t: float, towards: float) -> tuple[FloatArray, FloatArray]:
-        points = origin + np.array([[t], [t + towards * step]]) * direction
-        here, near = oracle(points)
-        return here, (near - here) / (towards * step)
-
-    found: list[float] = []
-    pending = [(0.0, length)]
-    examined = 0
-    while pending:
-        examined += 1
-        if examined > settings.max_intervals_per_line:
-            raise ExtractionError(
-                "too many non-affine intervals on one line: the oracle is noisy, smooth "
-                "or has more kinks than max_intervals_per_line allows"
-            )
-        low, high = pending.pop()
-        low_value, low_slope = value_and_slope(low, 1.0)
-        high_value, high_slope = value_and_slope(high, -1.0)
-        scale = 1.0 + max(np.abs(low_value).max(), np.abs(high_value).max())
-        tolerance = settings.line_tolerance * scale
-        change = low_slope - high_slope
-        gap = high_value - low_value - low_slope * (high - low)
-        if np.abs(change).max() <= tolerance and np.abs(gap).max() <= tolerance:
-            continue
-        # A single kink lies where the two boundary tangents intersect.
-        norm = float(change @ change)
-        if norm > 0.0:
-            rhs = high_value - low_value + low_slope * low - high_slope * high
-            crossing = float(change @ rhs) / norm
-            if low < crossing < high:
-                value = oracle((origin + crossing * direction)[None, :])[0]
-                predicted = low_value + low_slope * (crossing - low)
-                if np.abs(value - predicted).max() <= tolerance:
-                    found.append(crossing)
-                    continue
-        if high - low > settings.minimum_interval:
-            middle = 0.5 * (low + high)
-            pending += [(low, middle), (middle, high)]
-    return found
-
-
-def _unit_at(
-    oracle: CountingOracle,
-    point: FloatArray,
-    direction: FloatArray,
-    settings: ReluExtractionConfig,
-) -> _Unit | None:
-    """Read a hyperplane (normal, offset) from the Jacobian jump at a kink."""
-
-    def jacobian(centre: FloatArray) -> FloatArray:
-        shifts = settings.jacobian_step * np.eye(centre.size)
-        values = oracle(np.concatenate((centre + shifts, centre - shifts)))
-        upper, lower = np.split(values, 2)
-        return ((upper - lower) / (2.0 * settings.jacobian_step)).T
-
-    offset = settings.side_offset * direction
-    jump = jacobian(point + offset) - jacobian(point - offset)
-    _, singular, right = np.linalg.svd(jump, full_matrices=False)
-    # Reject numerical noise and points where several hyperplanes interfere.
-    if singular[0] <= 1e-5 or (singular.size > 1 and singular[1] > 1e-4 * singular[0]):
-        return None
-    normal = right[0] if right[0] @ direction >= 0 else -right[0]
-    return normal, float(-normal @ point)
 
 
 def _is_known(unit: _Unit, units: list[_Unit], tolerance: float) -> bool:

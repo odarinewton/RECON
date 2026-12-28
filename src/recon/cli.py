@@ -8,6 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from recon import __version__
+from recon.experiments.deep_extraction import run_deep_trial
 from recon.experiments.manifest import BenchmarkSpec, canonical_json, software_record
 from recon.experiments.methods import METHODS
 from recon.experiments.nonlinear_mlp import run_nonlinear_benchmark
@@ -121,6 +122,18 @@ def _orientation_command(args: argparse.Namespace) -> int:
     return 1 if any(trial.identified_wrong for trial in trials) else 0
 
 
+def _deep_extraction_command(args: argparse.Namespace) -> int:
+    trials = [run_deep_trial(seed=seed, layer_sizes=tuple(args.sizes)) for seed in args.seeds]
+    record = {
+        "experiment": "two_hidden_layer_relu_extraction",
+        "architecture": list(args.sizes),
+        "software": software_record(),
+        "trials": [asdict(trial) for trial in trials],
+    }
+    print(canonical_json(record), end="")
+    return 0  # failures are recorded results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="recon", description="RECON research framework")
     parser.add_argument("--version", action="version", version=f"RECON {__version__}")
@@ -170,6 +183,13 @@ def main() -> None:
     )
     orientation.add_argument("--seeds", type=int, nargs="+", default=list(range(50)))
     orientation.set_defaults(handler=_orientation_command)
+
+    deep = experiment_commands.add_parser(
+        "deep-extraction", help="two-hidden-layer ReLU extraction on random teachers"
+    )
+    deep.add_argument("--sizes", type=int, nargs="+", default=[4, 5, 4, 2])
+    deep.add_argument("--seeds", type=int, nargs="+", default=list(range(10)))
+    deep.set_defaults(handler=_deep_extraction_command)
 
     args = parser.parse_args()
     if hasattr(args, "handler"):

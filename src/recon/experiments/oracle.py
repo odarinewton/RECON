@@ -47,9 +47,20 @@ def make_split(*, seed: int, train_count: int, evaluation_count: int) -> Benchma
         raise ValueError("train_count must be >= 4 and evaluation_count >= 1")
     # Spawned children never share a stream with default_rng(seed), used by fit_mlp.
     train_seed, evaluation_seed = np.random.SeedSequence(seed).spawn(2)
-    train_x = np.random.default_rng(train_seed).uniform(-1.5, 1.5, (train_count, 2))
-    evaluation_x = np.random.default_rng(evaluation_seed).uniform(-1.5, 1.5, (evaluation_count, 2))
+    train_x = _box(train_seed, train_count)
+    evaluation_x = _box(evaluation_seed, evaluation_count)
     return BenchmarkSplit(train_x, _target(train_x), evaluation_x, _target(evaluation_x))
+
+
+def _box(seed: np.random.SeedSequence, count: int) -> FloatArray:
+    """Uniform points in [-1.5, 1.5]^2, portable across CPUs.
+
+    ``Generator.uniform`` computes ``low + range * u`` in C, which a compiler may fuse into
+    one rounding step on some CPUs (arm64) but not others. Drawing ``u`` alone is exact, and
+    the two NumPy operations below are rounded separately everywhere.
+    """
+    unit = np.random.default_rng(seed).random((count, 2))
+    return np.asarray(-1.5 + 3.0 * unit)
 
 
 def _target(x: FloatArray) -> FloatArray:

@@ -96,3 +96,11 @@ def test_replay_comparison_measures_deviation_and_separates_exact_fields(run, tm
     assert 0.08 < worst.relative < 0.10  # |1.0 - 1.1| / 1.1
     assert comparison.beyond(0.5) == ()
     assert set(comparison.current_software) >= {"numpy", "blas", "machine"}
+
+
+def test_split_inputs_are_the_unfused_formula():
+    """Inputs must equal -1.5 + 3.0 * u exactly, so no CPU can round them differently."""
+    split = make_split(seed=11, train_count=32, evaluation_count=4)
+    train_seed, _ = np.random.SeedSequence(11).spawn(2)
+    unit = np.random.default_rng(train_seed).random((32, 2))
+    np.testing.assert_array_equal(split.train_x, -1.5 + 3.0 * unit)
