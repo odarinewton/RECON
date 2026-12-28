@@ -55,3 +55,7 @@
 **Notes.** A licence cannot require citation of experiment records; the README asks for it as a request. Docs and recorded results are under the same licence; a separate CC-BY-4.0 grant for them was discussed and not adopted. Not legal advice: have a lawyer confirm before any commercial reliance.
 
 **History.** The repository was created with an MIT `LICENSE`. The project's earlier `LICENSE` was a short notice, not the full Apache text. Both were replaced by the unmodified Apache-2.0 text.
+
+## ADR-0013 — Portable split hashes
+
+**Status:** Accepted. The first CI replay on Windows failed with a split-hash mismatch: the hash covered oracle outputs bit-for-bit, and those come from `sin` and `cos`, which can differ in the last bit between platforms. Inputs, drawn by NumPy's `Generator`, are portable and stay bit-exact; outputs are now rounded to 8 decimals before hashing. Manifest schema is 1.1. Manifests recorded under 1.0 will report a split mismatch on replay and need re-recording, as the MVP 2.1 baseline was. Metrics were unchanged by the re-recording.

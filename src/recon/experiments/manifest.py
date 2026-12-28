@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"  # 1.1: split hashes round oracle outputs to be portable
 
 
 @dataclass(frozen=True, slots=True)

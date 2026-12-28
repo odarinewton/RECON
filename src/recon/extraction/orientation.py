@@ -28,6 +28,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from recon.extraction.activations import ActivationSpec
+from recon.linalg import least_squares
 
 FloatArray = NDArray[np.float64]
 BoolArray = NDArray[np.bool_]
@@ -89,7 +90,7 @@ def recover_last_layer_orientations(
     # Units exactly linear on the data are absorbed by the linear term: leave them out.
     included = np.flatnonzero(_unexplained_fraction(features, base) > _LINEAR_ON_DATA)
     design = np.column_stack((features[:, included], base))
-    solution = np.linalg.lstsq(design, y, rcond=None)[0]
+    solution = least_squares(design, y)[0]
     fit_error = float(np.abs(design @ solution - y).max())
 
     evidence = np.zeros(units)
@@ -128,11 +129,8 @@ def recover_last_layer_orientations(
     target = linear.ravel()
     if free:
         basis = np.column_stack(free)
-        residual_of = lambda v: v - basis @ np.linalg.lstsq(basis, v, rcond=None)[0]  # noqa: E731
-        target, flip_vectors = (
-            residual_of(target),
-            np.column_stack([residual_of(v) for v in flip_vectors.T]),
-        )
+        target = _project_out(basis, target)
+        flip_vectors = np.column_stack([_project_out(basis, v) for v in flip_vectors.T])
     limit = tolerance * (1.0 + float(np.abs(linear).max()))
     chosen = _solve_binary(flip_vectors, target, limit, max_enumerated_units)
     if chosen is None:
@@ -145,6 +143,12 @@ def recover_last_layer_orientations(
         if evidence[unit] >= min_evidence:
             flipped[unit], status[unit] = bool(flipped_flags[position]), "identified"
     return OrientationResult(flipped, tuple(status), evidence, fit_error, consistency)
+
+
+def _project_out(basis: FloatArray, vector: FloatArray) -> FloatArray:
+    """The part of ``vector`` orthogonal to the column space of ``basis``."""
+    coefficients = np.linalg.lstsq(basis, vector, rcond=None)[0]
+    return np.asarray(vector - basis @ coefficients, dtype=np.float64)
 
 
 def _uniform(status: Status, units: int) -> tuple[Status, ...]:

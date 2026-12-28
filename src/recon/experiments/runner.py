@@ -64,7 +64,10 @@ def run_trials(manifest: ExperimentManifest) -> tuple[Trial, ...]:
     for seed in manifest.seeds:
         split = _split(manifest.spec, seed)
         if (split.train_hash, split.evaluation_hash) != manifest.split_hashes[str(seed)]:
-            raise ValueError(f"data split for seed {seed} does not match the manifest")
+            raise ValueError(
+                f"data split for seed {seed} does not match the manifest "
+                f"(recorded under schema {manifest.schema_version})"
+            )
         for name in manifest.methods:
             predictions = METHODS[name](split, manifest.spec, seed)
             trials.append(_score(name, seed, split, predictions))

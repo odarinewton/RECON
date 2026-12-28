@@ -12,6 +12,10 @@ FloatArray = NDArray[np.float64]
 
 ORACLE_ID = "synthetic-trig-2x2-v1"
 
+# Oracle outputs come from sin and cos, whose last bit differs between platforms. Inputs
+# are drawn by NumPy's Generator, which is portable, so they are hashed bit-exactly.
+OUTPUT_HASH_DECIMALS = 8
+
 
 @dataclass(frozen=True, slots=True)
 class BenchmarkSplit:
@@ -55,9 +59,13 @@ def _target(x: FloatArray) -> FloatArray:
     )
 
 
-def _digest(*arrays: FloatArray) -> str:
+def _digest(inputs: FloatArray, outputs: FloatArray) -> str:
+    """Bit-exact over inputs; outputs rounded so last-bit libm differences do not matter."""
     digest = hashlib.sha256()
-    for array in arrays:
-        digest.update(f"{array.shape}<f8".encode())
-        digest.update(np.ascontiguousarray(array, dtype="<f8").tobytes())
+    digest.update(f"{inputs.shape}<f8".encode())
+    digest.update(np.ascontiguousarray(inputs, dtype="<f8").tobytes())
+    # Adding 0.0 turns -0.0 into 0.0, which rounding can otherwise produce on one platform only.
+    rounded = np.round(outputs, OUTPUT_HASH_DECIMALS) + 0.0
+    digest.update(f"{rounded.shape}<f8:{OUTPUT_HASH_DECIMALS}".encode())
+    digest.update(np.ascontiguousarray(rounded, dtype="<f8").tobytes())
     return digest.hexdigest()

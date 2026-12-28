@@ -14,6 +14,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from recon.contracts.models import RelationGraph, RepresentedObservation
+from recon.linalg import least_squares
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,7 +39,7 @@ def fit_affine_direct(observations: Sequence[RepresentedObservation]) -> AffineF
     items = tuple(observations)
     x, y = _stack(items)
     design = np.column_stack((x, np.ones(x.shape[0], dtype=np.float64)))
-    coefficients, _, rank, singular_values = np.linalg.lstsq(design, y, rcond=None)
+    coefficients, rank, singular_values = least_squares(design, y)
     condition = _condition_number(singular_values)
     return AffineFit(
         weights=coefficients[:-1, :],
@@ -66,7 +67,7 @@ def fit_affine_from_relations(
         raise ValueError("at least one relation edge is required to estimate weights")
     delta_x = np.stack([edge.input_delta for edge in graph.edges])
     delta_y = np.stack([edge.output_delta for edge in graph.edges])
-    weights, _, rank, singular_values = np.linalg.lstsq(delta_x, delta_y, rcond=None)
+    weights, rank, singular_values = least_squares(delta_x, delta_y)
     bias = None
     if anchor is not None:
         if anchor.input_representation_id != graph.input_representation_id:

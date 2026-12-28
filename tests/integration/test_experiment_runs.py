@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from recon.experiments.manifest import BenchmarkSpec, ExperimentManifest
-from recon.experiments.oracle import make_split
+from recon.experiments.oracle import BenchmarkSplit, make_split
 from recon.experiments.report import render_report
 from recon.experiments.runner import build_manifest, replay, run_trials, write_run
 from recon.experiments.statistics import summarise
@@ -61,3 +61,19 @@ def test_split_is_deterministic_and_independent_of_initialisation_stream():
 def test_summary_of_one_seed_reports_no_interval():
     summary = summarise([0.5])
     assert summary.std is None and summary.ci_low is None
+
+
+def test_split_hash_ignores_last_bit_output_noise_but_not_real_changes():
+    base = make_split(seed=7, train_count=16, evaluation_count=8)
+
+    def with_outputs(delta: float, inputs_delta: float = 0.0):
+        return BenchmarkSplit(
+            base.train_x + inputs_delta,
+            base.train_y + delta,
+            base.evaluation_x,
+            base.evaluation_y,
+        )
+
+    assert with_outputs(1e-13).train_hash == base.train_hash  # libm-level difference
+    assert with_outputs(1e-6).train_hash != base.train_hash
+    assert with_outputs(0.0, inputs_delta=1e-15).train_hash != base.train_hash
