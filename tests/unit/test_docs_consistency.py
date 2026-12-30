@@ -7,6 +7,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from markdown_it import MarkdownIt
 
 import recon
 
@@ -80,3 +81,19 @@ def test_supported_python_version_is_stated_once_and_agrees_everywhere():
     workflows = "".join(read(p) for p in ROOT.glob(".github/workflows/*.yml"))
     assert "python-version-file: .python-version" in workflows
     assert not re.search(r"python-version:\s*[\"']?3\.", workflows)
+
+
+@pytest.mark.parametrize("path", MARKDOWN, ids=lambda p: str(p.relative_to(ROOT)))
+def test_markdown_renders_without_literal_emphasis_markers_or_empty_headings(path):
+    """A space after an opening ``**`` or a heading with no words are common editing slips."""
+    tokens = MarkdownIt("commonmark").parse(read(path))
+    problems = []
+    for index, token in enumerate(tokens):
+        if token.type != "inline":
+            continue
+        line = token.map[0] + 1
+        if any("**" in child.content for child in token.children if child.type == "text"):
+            problems.append(f"line {line}: literal ** (no space allowed after the opening **)")
+        if tokens[index - 1].type == "heading_open" and not any(c.isalnum() for c in token.content):
+            problems.append(f"line {line}: heading without text")
+    assert problems == []

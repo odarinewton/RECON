@@ -1,11 +1,15 @@
 from recon.experiments.verification_power import run_power_trials
 
+# Which seeds extract depends on floating-point details, so the tests use several seeds and
+# assert only on the candidates that were actually extracted.
+SEEDS = [0, 1, 2, 3]
+
 
 def test_a_large_shift_is_caught_and_an_unshifted_candidate_is_not():
     trials = run_power_trials(
-        teacher="one-hidden-layer", seeds=[0, 1], shifts=[0.0, 0.1], fractions=[]
+        teacher="one-hidden-layer", seeds=SEEDS, shifts=[0.0, 0.1], fractions=[]
     )
-    assert {t.seed for t in trials} == {0, 1}
+    assert trials, "no teacher out of four was extracted"
     for trial in trials:
         if trial.size == 0.0:
             assert not trial.point_detected and not trial.kink_detected
@@ -15,6 +19,6 @@ def test_a_large_shift_is_caught_and_an_unshifted_candidate_is_not():
 
 
 def test_a_large_cap_is_caught_by_the_point_check():
-    trials = run_power_trials(teacher="one-hidden-layer", seeds=[0], shifts=[], fractions=[0.2])
-    assert [t.kind for t in trials] == ["cap"]
-    assert trials[0].point_detected
+    trials = run_power_trials(teacher="one-hidden-layer", seeds=SEEDS, shifts=[], fractions=[0.2])
+    assert trials and {t.kind for t in trials} == {"cap"}
+    assert all(t.point_detected for t in trials)

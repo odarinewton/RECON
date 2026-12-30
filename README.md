@@ -66,15 +66,15 @@ except ExtractionError as error:
 `result.predict` is a plain NumPy model. Every query is counted, and a result is returned only after it matches the black box on fresh random inputs.
 
 ## Potential uses
-- ** Ethical behaviour interrogation and audit:**
+- **Ethical behaviour interrogation and audit:**
 
-Investigate whether reconstructing a model's observable behaviour and local relational structure can support the systematic interrogation, identification, and explanation of potentially undesirable or ethically problematic behaviour in black-box models.
+  Investigate whether reconstructing a model's observable behaviour and local relational structure can support the systematic interrogation, identification, and explanation of potentially undesirable or ethically problematic behaviour in black-box models.
 
-By producing an inspectable candidate model from controlled input-output queries, RECON can provide a basis for examining decision boundaries, input sensitivities, behavioural inconsistencies, and differences between comparable cases. Where appropriate reference data and explicit fairness criteria are available, these observations can support investigations into discriminatory behaviour, proxy-variable effects, unequal treatment, and other potential harms.
+  By producing an inspectable candidate model from controlled input-output queries, RECON can provide a basis for examining decision boundaries, input sensitivities, behavioural inconsistencies, and differences between comparable cases. Where appropriate reference data and explicit fairness criteria are available, these observations can support investigations into discriminatory behaviour, proxy-variable effects, unequal treatment, and other potential harms.
 
-The reconstructed model can then be used to examine suspected issues, evaluate proposed mitigations, and compare the original model's behaviour with alternative or modified implementations. This makes RECON a potential tool for model auditing, behavioural transparency, and evidence-based assessment of ethical risks.
+  The reconstructed model can then be used to examine suspected issues, evaluate proposed mitigations, and compare the original model's behaviour with alternative or modified implementations. This makes RECON a potential tool for model auditing, behavioural transparency, and evidence-based assessment of ethical risks.
 
-RECON does not independently determine whether a model is ethical, establish discrimination from behavioural differences alone, or automatically correct the original model. Ethical conclusions require explicit evaluation criteria, relevant contextual evidence, and appropriate validation. Its role is to make otherwise opaque model behaviour more accessible to systematic interrogation and independent examination.
+  RECON does not independently determine whether a model is ethical, establish discrimination from behavioural differences alone, or automatically correct the original model. Ethical conclusions require explicit evaluation criteria, relevant contextual evidence, and appropriate validation. Its role is to make otherwise opaque model behaviour more accessible to systematic interrogation and independent examination.
 
 - **Security testing of your own model API:** how many queries does it take to clone a model, and does rate limiting or rounding change that? Query counting and budgets are built in. Use only on systems you are authorised to test.
 - **Checking a deployed model:** a rebuilt copy gives something to compare against what was claimed.
@@ -215,6 +215,6 @@ On Windows, activate the environment with `.venv\\Scripts\\activate`.
 - [Initial literature review](docs/research/literature_review.md)
 - [Research plan](docs/research/RESEARCH_PLAN.md)
 
-## 🪪 
+## 🪪 License
 
 Apache-2.0, Copyright 2026 odarinewton. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and ADR-0012 in the decision log. Scientific results and benchmark claims should cite the relevant experiment record and version, not merely the package name.
