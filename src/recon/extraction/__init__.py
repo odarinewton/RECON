@@ -11,13 +11,13 @@ from recon.extraction.relu import (
 )
 
 __all__ = [
-    "DeepReluConfig",
-    "DeepReluResult",
     "ACTIVATIONS",
     "ActivationSpec",
+    "DeepReluConfig",
+    "DeepReluResult",
+    "ExtractionError",
     "OrientationResult",
     "Reflection",
-    "ExtractionError",
     "ReluExtractionConfig",
     "ReluExtractionResult",
     "extract_one_hidden_relu",

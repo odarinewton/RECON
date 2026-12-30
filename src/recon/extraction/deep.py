@@ -5,9 +5,10 @@
    first-layer units. They define the feature map ``F1 = [relu(units), x, 1]``.
 3. Remaining pieces belong to second-layer units, whose boundaries bend where they cross a
    first-layer unit. Pieces related by such a bend form a graph; each connected component
-   is one unit, solved linearly over ``F1``.
-4. With both layers known, the output is linear in ``F2 = [relu(units), F1]``; solve it by
-   least squares, verify on fresh points and, if needed, search again from the failures.
+   is one unit, whose coefficients over ``F1`` the kinks fix up to a subspace.
+4. Output values complete what the kinks leave open (``recon.extraction.refine``). With both
+   layers known the output is linear in ``F2 = [relu(units), F1]``; solve it by least
+   squares and verify (``recon.extraction.verify``), searching again from any failure.
 
 Signs are never resolved: ``F2`` contains every feature needed to absorb a flipped unit.
 The result reproduces the function on the sampled domain; it is not claimed to recover
@@ -28,47 +29,49 @@ from recon.extraction.assign import (
     cluster_pieces,
     coincides,
     neuron_subspace,
+    unit_planes,
 )
 from recon.extraction.errors import ExtractionError
 from recon.extraction.features import ReluFeatureMap
-from recon.extraction.probe import ProbeSettings, kinks_on_line, measure_jump
+from recon.extraction.fit import fit_output_weights
+from recon.extraction.probe import measure_jump, probe_segment, random_segment
 from recon.extraction.refine import fit_in_subspaces
-from recon.linalg import least_squares
+from recon.extraction.settings import SearchSettings
+from recon.extraction.verify import Verification, verify_candidate
 from recon.observation.oracle import CountingOracle
 
 FloatArray = NDArray[np.float64]
 
 
 @dataclass(frozen=True, slots=True)
-class DeepReluConfig:
-    """Search domain ``[-radius, radius]^d`` and tolerances."""
+class DeepReluConfig(SearchSettings):
+    """Shared search settings plus the line budget, the classification and the size limits.
 
-    radius: float = 3.0
-    seed: int = 0
+    The size limits make an oracle outside the model class (smooth, noisy, or far larger)
+    fail fast with an ``ExtractionError`` instead of exhausting memory.
+    """
+
+    verification_count: int = 5_000
     initial_lines: int = 120
     lines_per_round: int = 80
-    refinement_rounds: int = 4
-    counterexample_lines: int = 30
-    probe: ProbeSettings = ProbeSettings()
-    match_tolerance: float = 1e-6
     persistence_probes: int = 12
     min_valid_probes: int = 4
     confirm_fraction: float = 0.75
     min_cluster: int = 2
     rank_tolerance: float = 1e-7
-    verification_count: int = 5_000
-    verification_tolerance: float = 1e-6
     max_kinks: int = 20_000
     max_pieces: int = 600
     max_free_coordinates: int = 400
-    query_budget: int | None = None
 
     def __post_init__(self) -> None:
-        if min(self.radius, self.match_tolerance, self.rank_tolerance) <= 0:
-            raise ValueError("radius and tolerances must be positive")
-        limits = (self.initial_lines, self.lines_per_round, self.verification_count)
-        if min(limits) < 1 or min(self.max_kinks, self.max_pieces, self.max_free_coordinates) < 1:
-            raise ValueError("line, verification and size limits must be positive")
+        SearchSettings.__post_init__(self)
+        if min(self.initial_lines, self.lines_per_round) < 1:
+            raise ValueError("line counts must be positive")
+        if (
+            min(self.max_kinks, self.max_pieces, self.max_free_coordinates, self.rank_tolerance)
+            <= 0
+        ):
+            raise ValueError("size limits and rank_tolerance must be positive")
         if not 0.0 < self.confirm_fraction <= 1.0:
             raise ValueError("confirm_fraction must lie in (0, 1]")
         if not 1 <= self.min_valid_probes <= self.persistence_probes:
@@ -81,22 +84,35 @@ class DeepReluResult:
 
     feature_map: ReluFeatureMap
     output_weights: FloatArray
-    layer_sizes: tuple[int, ...]
+    layer_sizes: tuple[int, int]
     oracle_queries: int
     lines_searched: int
     max_verification_error: float
+    verification_points: int
 
     def __post_init__(self) -> None:
         weights = np.array(self.output_weights, dtype=np.float64, copy=True)
         weights.setflags(write=False)
         object.__setattr__(self, "output_weights", weights)
 
+    @property
+    def undetected_region_fraction(self) -> float:
+        """Size of a behaviour region that the point check would miss with 5% probability.
+
+        Rule of three: after ``N`` clean uniform points, a region holding more than ``3 / N``
+        of the domain would have shown up with 95% probability. Smaller regions are unchecked
+        by points; the kink check on random segments probes them differently.
+        """
+        return float(-np.log(0.05) / self.verification_points)
+
     def predict(self, inputs: FloatArray) -> FloatArray:
-        return np.asarray(self.feature_map.values(inputs) @ self.output_weights)
+        return self.feature_map.predictor(self.output_weights)(inputs)
 
 
 @dataclass(slots=True)
 class _Kinks:
+    """Every clean kink measured so far: its position and unit gradient direction."""
+
     points: list[FloatArray]
     normals: list[FloatArray]
 
@@ -122,62 +138,37 @@ def extract_relu_network(
     kinks = _Kinks([], [])
     confirmed: list[FloatArray] = []
     rejected: list[FloatArray] = []
-    failing = np.empty((0, input_dimension))
+    starts = np.empty((0, input_dimension))
     lines = 0
-    diagnostics = "no kinks found"
     for round_index in range(settings.refinement_rounds + 1):
-        budget = settings.initial_lines if round_index == 0 else settings.lines_per_round
-        lines += _search(counted, kinks, failing, budget, input_dimension, rng, settings)
-        points, normals = kinks.arrays(input_dimension)
-        pieces = cluster_pieces(points, normals, settings.match_tolerance) if len(points) else []
-        if len(pieces) > settings.max_pieces:
-            raise ExtractionError(
-                f"{len(pieces)} distinct boundary planes exceed max_pieces={settings.max_pieces}: "
-                "the oracle looks smooth or noisy, or the network is too wide for this method"
-            )
+        count = settings.initial_lines if round_index == 0 else settings.lines_per_round
+        lines += _search(counted, kinks, starts, count, input_dimension, rng, settings)
+        pieces = _pieces(kinks, input_dimension, settings)
         _confirm_first_layer(counted, pieces, confirmed, rejected, input_dimension, rng, settings)
-        first, bases, inconsistent = _second_layer_subspaces(
-            pieces, confirmed, input_dimension, settings
+        candidate = _candidate(counted, pieces, confirmed, input_dimension, rng, settings)
+        weights = fit_output_weights(counted, candidate.feature_map, rng, settings.radius)
+        verdict = verify_candidate(
+            counted, candidate.feature_map.predictor(weights), rng, settings, input_dimension
         )
-        free = sum(basis.shape[1] - 1 for basis in bases)
-        if free > settings.max_free_coordinates:
-            raise ExtractionError(
-                f"{free} coordinates left undetermined by kinks exceed "
-                f"max_free_coordinates={settings.max_free_coordinates}"
-            )
-        second_rows: list[FloatArray] = []
-        fit_error = 0.0
-        if bases:
-            samples = 12 * (len(bases) + first.dimension) + 100
-            fit_x = rng.uniform(-settings.radius, settings.radius, (samples, input_dimension))
-            fitted = fit_in_subspaces(first, bases, fit_x, counted(fit_x), rng)
-            second_rows, fit_error = list(fitted.rows), fitted.rms_error
-        full = first.extended(np.stack(second_rows)) if second_rows else first
-        first_layer = first.dimension - input_dimension - 1
-        diagnostics = (
-            f"{first_layer} first-layer and {len(second_rows)} second-layer units found, "
-            f"{free} free coordinates fitted from values (rms {fit_error:.1e}), "
-            f"{inconsistent} inconsistent components"
-        )
-        weights = _fit_output(counted, full, rng, settings)
-        check_x = rng.uniform(
-            -settings.radius, settings.radius, (settings.verification_count, input_dimension)
-        )
-        check_y = counted(check_x)
-        errors = np.abs(full.values(check_x) @ weights - check_y).max(axis=1)
-        if errors.max() <= settings.verification_tolerance * (1.0 + float(np.abs(check_y).max())):
+        if verdict.passed:
             return DeepReluResult(
-                full,
+                candidate.feature_map,
                 weights,
-                (first_layer, len(second_rows)),
+                candidate.layer_sizes,
                 counted.queries,
                 lines,
-                float(errors.max()),
+                verdict.max_error,
+                verdict.points,
             )
-        failing = check_x[np.argsort(errors)[::-1][: settings.counterexample_lines]]
-    raise ExtractionError(
-        f"verification failed: max error {errors.max():.3e}; {diagnostics}; "
-        f"{lines} lines and {counted.queries} queries"
+        starts = verdict.starts
+    raise ExtractionError(_failure_message(verdict, candidate.summary, lines, counted.queries))
+
+
+def _failure_message(verdict: Verification, summary: str, lines: int, queries: int) -> str:
+    return (
+        f"verification failed: max error {verdict.max_error:.3e}, "
+        f"{verdict.kink_mismatches} kink mismatches; {summary}; "
+        f"{lines} lines and {queries} queries"
     )
 
 
@@ -193,23 +184,28 @@ def _search(
     """Probe ``count`` segments (the first ones from ``starts``) and record clean kinks."""
     searched = max(count, len(starts))
     for index in range(searched):
-        origin, end = rng.uniform(-settings.radius, settings.radius, (2, dimension))
-        if index < len(starts):
-            origin = starts[index]
-        length = float(np.linalg.norm(end - origin))
-        direction = (end - origin) / length
-        for position in kinks_on_line(oracle, origin, direction, length, settings.probe):
-            point = origin + position * direction
-            jump = measure_jump(oracle, point, direction, settings.probe)
-            if jump is not None:
-                kinks.points.append(point)
-                kinks.normals.append(jump.normal)
+        start = starts[index] if index < len(starts) else None
+        segment = random_segment(rng, settings.radius, dimension, start)
+        for jump in probe_segment(oracle, segment, settings.probe):
+            kinks.points.append(jump.point)
+            kinks.normals.append(jump.normal)
         if len(kinks.points) > settings.max_kinks:
             raise ExtractionError(
                 f"more than {settings.max_kinks} kinks: the oracle looks smooth, noisy or "
                 "far larger than a two-hidden-layer network this method supports"
             )
     return searched
+
+
+def _pieces(kinks: _Kinks, dimension: int, settings: DeepReluConfig) -> list[Piece]:
+    points, normals = kinks.arrays(dimension)
+    pieces = cluster_pieces(points, normals, settings.match_tolerance) if len(points) else []
+    if len(pieces) > settings.max_pieces:
+        raise ExtractionError(
+            f"{len(pieces)} distinct boundary planes exceed max_pieces={settings.max_pieces}: "
+            "the oracle looks smooth or noisy, or the network is too wide for this method"
+        )
+    return pieces
 
 
 def _confirm_first_layer(
@@ -225,9 +221,7 @@ def _confirm_first_layer(
     for piece in sorted(pieces, key=lambda p: -p.count):
         if piece.count < settings.min_cluster:
             continue
-        known = np.array([row / np.linalg.norm(row) for row in confirmed]).reshape(
-            -1, dimension + 1
-        )
+        known = unit_planes(confirmed, dimension)
         refused = np.array(rejected).reshape(-1, dimension + 1)
         if coincides(piece.plane, known, settings.match_tolerance) or coincides(
             piece.plane, refused, settings.match_tolerance
@@ -266,47 +260,71 @@ def _persists(
     return valid >= settings.min_valid_probes and hits >= settings.confirm_fraction * valid
 
 
-def _second_layer_subspaces(
+@dataclass(frozen=True, slots=True)
+class _Candidate:
+    """A round's feature map, the units it holds per hidden layer, and a one-line account."""
+
+    feature_map: ReluFeatureMap
+    layer_sizes: tuple[int, int]
+    summary: str
+
+
+def _candidate(
+    oracle: CountingOracle,
     pieces: list[Piece],
     confirmed: list[FloatArray],
     dimension: int,
+    rng: np.random.Generator,
     settings: DeepReluConfig,
-) -> tuple[ReluFeatureMap, list[FloatArray], int]:
-    """First-layer map, one coefficient subspace per second-layer component, inconsistent count."""
+) -> _Candidate:
+    """The two-layer feature map built from this round's pieces."""
     first = ReluFeatureMap(dimension)
     if confirmed:
         first = first.extended(np.stack(confirmed))
-    boundaries = np.array([row / np.linalg.norm(row) for row in confirmed]).reshape(
-        -1, dimension + 1
+    bases, inconsistent = _second_layer_subspaces(pieces, confirmed, first, settings)
+    free = sum(basis.shape[1] - 1 for basis in bases)
+    if free > settings.max_free_coordinates:
+        raise ExtractionError(
+            f"{free} coordinates left undetermined by kinks exceed "
+            f"max_free_coordinates={settings.max_free_coordinates}"
+        )
+    rows: list[FloatArray] = []
+    rms = 0.0
+    if bases:
+        samples = 12 * (len(bases) + first.dimension) + 100
+        x = rng.uniform(-settings.radius, settings.radius, (samples, dimension))
+        fitted = fit_in_subspaces(first, bases, x, oracle(x), rng)
+        rows, rms = list(fitted.rows), fitted.rms_error
+    full = first.extended(np.stack(rows)) if rows else first
+    summary = (
+        f"{len(confirmed)} first-layer and {len(rows)} second-layer units, {free} free "
+        f"coordinates fitted from values (rms {rms:.1e}), {inconsistent} inconsistent components"
     )
+    return _Candidate(full, (len(confirmed), len(rows)), summary)
+
+
+def _second_layer_subspaces(
+    pieces: list[Piece],
+    confirmed: list[FloatArray],
+    first: ReluFeatureMap,
+    settings: DeepReluConfig,
+) -> tuple[list[FloatArray], int]:
+    """One coefficient subspace per second-layer component, and the count of inconsistent ones."""
+    boundaries = unit_planes(confirmed, first.input_dimension)
     remaining = [
-        p for p in pieces if not coincides(p.plane, boundaries, 10 * settings.match_tolerance)
+        piece
+        for piece in pieces
+        if not coincides(piece.plane, boundaries, 10 * settings.match_tolerance)
     ]
     bases: list[FloatArray] = []
     inconsistent = 0
     if remaining:
-        planes = np.stack([p.plane for p in remaining])
+        planes = np.stack([piece.plane for piece in remaining])
         for component in bend_components(planes, boundaries, settings.match_tolerance):
-            basis = neuron_subspace(
-                [remaining[i] for i in component], first, settings.rank_tolerance
-            )
+            members = [remaining[index] for index in component]
+            basis = neuron_subspace(members, first, settings.rank_tolerance)
             if basis is None:
                 inconsistent += 1
             else:
                 bases.append(basis)
-    return first, bases, inconsistent
-
-
-def _fit_output(
-    oracle: CountingOracle,
-    feature_map: ReluFeatureMap,
-    rng: np.random.Generator,
-    settings: DeepReluConfig,
-) -> FloatArray:
-    """Solve the output weights jointly; the output is linear in the feature map."""
-    x = rng.uniform(
-        -settings.radius,
-        settings.radius,
-        (4 * feature_map.dimension + 20, feature_map.input_dimension),
-    )
-    return least_squares(feature_map.values(x), oracle(x))[0]
+    return bases, inconsistent

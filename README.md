@@ -31,7 +31,7 @@ Interpretation, limits and the controls still owed are in the [ReLU extraction f
 
 ## Try it
 
-Python 3.11+ and NumPy.
+Python 3.12 on Linux (the tested environment; other versions and platforms are not yet supported) and NumPy.
 
 ```bash
 git clone https://github.com/odarinewton/RECON.git && cd RECON
@@ -150,12 +150,13 @@ The 0.2 research foundation implements:
 - a NumPy known-architecture nonlinear MLP fitter with direct, relational, combined and graph-free centred objectives, verified by finite-difference gradient checks;
 - a multi-seed benchmark harness with manifests, split hashes, bootstrap intervals, affine and nearest-neighbour baselines and replayable runs ([MVP 2.1 findings](docs/research/MVP_2_1_FINDINGS.md));
 - adaptive-query extraction of one-hidden-layer ReLU functions ([extraction module](src/recon/extraction/README.md));
+- experimental extraction of two-hidden-layer ReLU networks by relation-based progressive solving, accepted only if it matches the oracle on random points and on the kinks of random segments; it succeeds on only some teachers;
 - last-hidden-layer orientation recovery across the ReLU family, SiLU, softplus, tanh and sigmoid, written against each activation's reflection identity.
 
 The nonlinear fitter is a controlled baseline: it assumes the candidate architecture is supplied. RECON does **not** yet implement architecture discovery, universal neural-network reconstruction, a learned graph neural network, or evidence that relational fitting outperforms direct fitting. Not yet supported:
 
 - models that return only labels or text, and noisy or rounded outputs (extraction refuses these);
-- networks with more than one hidden layer, or smooth activations, for full extraction;
+- networks with more than two hidden layers, or smooth activations, for full extraction;
 - neurons that barely switch on within the tested range: verification is evidence on that range, not a proof of equality.
 
 Controlled ablations separating query selection, relational representation and reconstruction mathematics are planned in the [H1b experiment plan](docs/research/H1B_EXPERIMENT_PLAN.md).
@@ -166,7 +167,7 @@ Controlled ablations separating query selection, relational representation and r
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[dev]'
-pytest
+pytest -m "not slow"   # quick checks; plain `pytest` also runs the slow scientific tests
 recon --version
 recon experiment nonlinear-mlp --objective direct --seed 23
 recon experiment relu-extraction --inputs 10 --hidden 20 --outputs 3   # extraction vs gradient fitting

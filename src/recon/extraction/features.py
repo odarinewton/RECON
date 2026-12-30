@@ -13,6 +13,7 @@ layer first, then older layers, then ``x`` and the constant.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -43,6 +44,15 @@ class ReluFeatureMap:
     @property
     def dimension(self) -> int:
         return self.input_dimension + 1 + sum(len(rows) for rows in self.layers)
+
+    @property
+    def layer_sizes(self) -> tuple[int, ...]:
+        """Number of ReLU units in each stacked layer, oldest first."""
+        return tuple(len(rows) for rows in self.layers)
+
+    def predictor(self, weights: FloatArray) -> Callable[[FloatArray], FloatArray]:
+        """The function ``x -> F(x) @ weights``."""
+        return lambda inputs: np.asarray(self.values(inputs) @ weights)
 
     def extended(self, coefficients: FloatArray) -> ReluFeatureMap:
         """The map with one more layer of ReLU units on top."""

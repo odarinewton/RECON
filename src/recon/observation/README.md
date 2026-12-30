@@ -3,8 +3,14 @@
 ## Purpose
 Acquire and preserve black-box evidence. This module knows how to ask an oracle for outputs; it does not decide what those outputs mean mathematically.
 
+## Modules
+
+| File | Responsibility |
+|---|---|
+| `oracle.py` | `CountingOracle` and `QueryBudgetExceededError` |
+
 ## Planned public interfaces
-`Oracle` exposes a minimal query contract. `ObservationCollector` applies a declared query policy and emits `ObservationSet` records. Adapters may target local models, remote APIs, simulators or deterministic fixtures.
+The `Oracle` protocol (in `contracts`) is the minimal query contract. `ObservationCollector` applies a declared query policy and emits `ObservationSet` records. Adapters may target local models, remote APIs, simulators or deterministic fixtures.
 
 `CountingOracle` (implemented) validates responses, counts queried points and enforces a budget.
 

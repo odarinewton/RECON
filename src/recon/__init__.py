@@ -9,10 +9,18 @@ from recon.contracts import (
     RepresentedObservation,
 )
 from recon.extraction import (
+    ACTIVATIONS,
+    ActivationSpec,
+    DeepReluConfig,
+    DeepReluResult,
     ExtractionError,
+    OrientationResult,
+    Reflection,
     ReluExtractionConfig,
     ReluExtractionResult,
     extract_one_hidden_relu,
+    extract_relu_network,
+    recover_last_layer_orientations,
 )
 from recon.inference.mlp import MLPArchitecture, MLPFitConfig, MLPFitResult, fit_mlp
 from recon.relations import PairwiseRelationBuilder
@@ -20,13 +28,19 @@ from recon.relations import PairwiseRelationBuilder
 __version__ = "0.2.0"
 
 __all__ = [
+    "ACTIVATIONS",
+    "ActivationSpec",
+    "DeepReluConfig",
+    "DeepReluResult",
     "ExtractionError",
     "MLPArchitecture",
     "MLPFitConfig",
     "MLPFitResult",
     "Observation",
     "ObservationSet",
+    "OrientationResult",
     "PairwiseRelationBuilder",
+    "Reflection",
     "ReluExtractionConfig",
     "ReluExtractionResult",
     "RelationEdge",
@@ -35,5 +49,7 @@ __all__ = [
     "RepresentedObservation",
     "__version__",
     "extract_one_hidden_relu",
+    "extract_relu_network",
     "fit_mlp",
+    "recover_last_layer_orientations",
 ]

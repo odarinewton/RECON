@@ -46,22 +46,41 @@ result = extract_one_hidden_relu(oracle, input_dimension=10, config=ReluExtracti
 predictions = result.predict(inputs)
 ```
 
-`oracle` maps an `(n, d_x)` array to `(n, d_y)`. Only one-hidden-layer ReLU behaviour with precise, deterministic outputs is supported; otherwise `ExtractionError` is raised. `ReluExtractionResult` holds the hyperplanes, linear parameters, query count, lines searched and maximum verification error. `recon experiment relu-extraction` compares it with `fit_mlp` and prints a JSON record.
+`oracle` maps an `(n, d_x)` array to `(n, d_y)`. `extract_one_hidden_relu` supports one-hidden-layer ReLU behaviour with precise, deterministic outputs; anything else raises `ExtractionError`. `ReluExtractionResult` holds the hyperplanes (`normals`, `offsets`), `output_weights`, `linear`, `bias`, the query count, lines searched and the maximum verification error. `ReluExtractionConfig` extends the shared search settings (domain radius, tolerances, verification budget, query budget) with `max_lines` and `patience`.
 
-`recover_last_layer_orientations(layer_inputs, directions, offsets, outputs, activation)` returns an `OrientationResult` with per-unit `status` (`identified`, `gauge`, `unidentifiable`), `flipped`, an `evidence` ledger and fit diagnostics. `recon experiment orientation` benchmarks it on random teachers.
+```python
+from recon import DeepReluConfig, DeepReluResult, extract_relu_network
+
+result: DeepReluResult = extract_relu_network(oracle, input_dimension=4, config=DeepReluConfig())
+```
+
+`extract_relu_network` is experimental. It handles up to two hidden layers and needs at least two inputs. `DeepReluResult` holds `feature_map`, `output_weights`, `layer_sizes`, `oracle_queries`, `lines_searched`, `max_verification_error`, `verification_points` and `undetected_region_fraction`, and provides `predict`. It succeeds on only some teachers; `ExtractionError` means no candidate verified.
+
+```python
+from recon import (
+    ACTIVATIONS,
+    ActivationSpec,
+    OrientationResult,
+    Reflection,
+    recover_last_layer_orientations,
+)
+```
+
+`ACTIVATIONS` maps a name to an `ActivationSpec`, which carries the activation's `Reflection` identity. `recover_last_layer_orientations(layer_inputs, directions, offsets, outputs, activation)` returns an `OrientationResult` with per-unit `status` (`identified`, `gauge`, `unidentifiable`), `flipped`, an `evidence` ledger and fit diagnostics.
 
 ## CLI
 
 ```bash
 recon --version
 recon experiment nonlinear-mlp --objective direct --seed 23
-recon experiment nonlinear-mlp --objective relational --seed 23
-recon experiment nonlinear-mlp --objective combined --seed 23
 recon experiment compare --output artifacts/runs/my-run --seeds 0 1 2
 recon experiment replay artifacts/runs/my-run
+recon experiment relu-extraction --inputs 10 --hidden 20 --outputs 3
+recon experiment orientation --sizes 5 6 6 6 1
+recon experiment deep-extraction --sizes 4 5 4 2 --seeds 0 1 2
 ```
 
-`nonlinear-mlp` prints a JSON summary. `compare` writes `manifest.json`, `results.json` and `report.md` to a new directory. `replay` reruns the manifest and exits non-zero on any mismatch.
+`nonlinear-mlp` prints a JSON summary. `compare` writes `manifest.json`, `results.json` and `report.md` to a new directory. `replay` reruns the manifest, prints the recorded and current environment and the deviations, and exits non-zero when a budget or count differs or a metric moves beyond `--relative-tolerance`. `relu-extraction`, `orientation` and `deep-extraction` print a JSON record of per-teacher outcomes; for `deep-extraction`, failures are recorded results and do not change the exit code.
 
 ## Stability policy
 

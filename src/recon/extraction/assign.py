@@ -67,6 +67,11 @@ def cluster_pieces(points: FloatArray, normals: FloatArray, tolerance: float) ->
     return pieces
 
 
+def unit_planes(rows: list[FloatArray], dimension: int) -> FloatArray:
+    """Rows ``(r, s)`` as unit vectors, shaped (k, d + 1) even when ``rows`` is empty."""
+    return np.array([row / np.linalg.norm(row) for row in rows]).reshape(-1, dimension + 1)
+
+
 def coincides(plane: FloatArray, others: FloatArray, tolerance: float) -> bool:
     """Whether ``plane`` equals any row of ``others`` up to sign."""
     if len(others) == 0:

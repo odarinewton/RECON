@@ -21,6 +21,7 @@ FloatArray = NDArray[np.float64]
 
 _MINIMUM_JUMP = 1e-5
 _RANK_ONE_RATIO = 1e-4
+_START_LEAD = 1e-2
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,6 +46,18 @@ class ProbeSettings:
         )
         if min(values) <= 0:
             raise ValueError("probe settings must be positive")
+
+
+@dataclass(frozen=True, slots=True)
+class Segment:
+    """A line segment ``origin + t * direction`` for ``t`` in ``[0, length]``."""
+
+    origin: FloatArray
+    direction: FloatArray
+    length: float
+
+    def point_at(self, position: float) -> FloatArray:
+        return np.asarray(self.origin + position * self.direction)
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,3 +149,40 @@ def measure_jump(
         return None
     sign = 1.0 if right[0] @ direction >= 0 else -1.0
     return Jump(point, sign * right[0], sign * singular[0] * left[:, 0], float(singular[0]))
+
+
+def random_segment(
+    rng: np.random.Generator, radius: float, dimension: int, start: FloatArray | None = None
+) -> Segment:
+    """A random segment inside ``[-radius, radius]^d``, optionally passing just after ``start``.
+
+    The generator is advanced identically with or without ``start``. A start point is where
+    a previous check found a problem, often a kink exactly on the point, so the segment
+    begins a hair before it to keep that kink strictly inside the searched interval.
+    """
+    origin, end = rng.uniform(-radius, radius, (2, dimension))
+    if start is not None:
+        origin = np.asarray(start, dtype=np.float64)
+    length = float(np.linalg.norm(end - origin))
+    direction = (end - origin) / length
+    if start is not None:
+        origin = origin - _START_LEAD * radius * direction
+        length += _START_LEAD * radius
+    return Segment(origin, direction, length)
+
+
+def kinks_on_segment(
+    oracle: CountingOracle, segment: Segment, settings: ProbeSettings
+) -> list[float]:
+    """Positions along ``segment`` where the function's slope changes."""
+    return kinks_on_line(oracle, segment.origin, segment.direction, segment.length, settings)
+
+
+def probe_segment(oracle: CountingOracle, segment: Segment, settings: ProbeSettings) -> list[Jump]:
+    """Every kink on the segment whose slope change is clean and rank one."""
+    jumps = []
+    for position in kinks_on_segment(oracle, segment, settings):
+        jump = measure_jump(oracle, segment.point_at(position), segment.direction, settings)
+        if jump is not None:
+            jumps.append(jump)
+    return jumps

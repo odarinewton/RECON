@@ -3,6 +3,13 @@
 ## Purpose
 Construct explicit relationships among represented observations. The initial implementation creates directed pairwise secants.
 
+## Modules
+
+| File | Responsibility |
+|---|---|
+| `builder.py` | `PairwiseRelationBuilder`: deterministic complete directed secant graphs |
+| `diagnostics.py` | Algebraic integrity checks for relation graphs |
+
 ## Mathematical object
 For represented nodes i and j, store Δu_ij = u_j-u_i and Δv_ij = v_j-v_i. Edges reference source observation IDs. Canonical orientation may be used for storage, but the public semantics are directed.
 

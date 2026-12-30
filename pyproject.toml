@@ -7,7 +7,7 @@ name = "recon-research"
 version = "0.2.0"
 description = "A research framework for relational black-box model reconstruction."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
 license = {text = "Apache-2.0"}
 authors = [{name = "odarinewton"}]
 dependencies = ["numpy>=1.26"]
@@ -26,10 +26,11 @@ packages = ["src/recon"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+markers = ["slow: statistical tests that run many extractions (tens of seconds)"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
