@@ -26,7 +26,7 @@ These functions are experimental comparators, not the proposed nonlinear RECON i
 | `relu_extraction.py` | One-hidden-layer extraction against gradient fitting |
 | `orientation_benchmark.py` | Last-layer orientation recovery scored against ground truth |
 | `deep_extraction.py` | Two-hidden-layer extraction; failures are recorded as results |
-| `verification_power.py` | How often each verification check catches a deliberately shifted boundary |
+| `verification_power.py` | How often each verification check catches a deliberately doctored candidate |
 
 Failure modes: unknown method, oracle or manifest major version, split hash mismatch, existing output directory. To add a method, register it in `methods.py`.
 

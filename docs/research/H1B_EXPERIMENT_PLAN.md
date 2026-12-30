@@ -36,3 +36,12 @@ Predictions, fixed now:
 4. **Cost:** the structure check spends more oracle queries than the point check. If it also detects less, it is not worth its cost and should be removed.
 
 A result that contradicts 2 or 3 is reported as such and the check is changed or removed.
+
+### Localised error (written before the run)
+The first run showed that shifting a unit's offset changes the function on a whole half-space, so it measures sensitivity to tiny global errors and not to a small hidden region. This second run doctors a verified candidate by adding a term that is non-zero only in a small cap of the domain, as if the oracle contained a unit the candidate lacks. The cap holds a fraction `f` of the domain and the term has weight 0.1, so the error inside it is far above the tolerance.
+
+Predictions, fixed now, from geometry (a line crosses a cap of relative diameter `D` with probability about `D^(d-1)`, and `D` is about `f^(1/d)`; 5,000 points land in the cap with probability `1 - exp(-5000 f)`):
+1. **Point check:** about 100%, 100%, 99%, 39% and 5% at `f` = 1e-1, 1e-2, 1e-3, 1e-4, 1e-5, within 15 points.
+2. **Structure check, 4-input teacher:** about 97% at 1e-1, 45% at 1e-2, and under 10% at 1e-3 and below.
+3. **Structure check, 2-input teacher:** about 100% at 1e-1, 88% at 1e-2, 47% at 1e-3 and 18% at 1e-4.
+4. **Decision rule:** if the structure check beats the point check at any `f` of 1e-3 or below, the geometric model is wrong. If it does not, the structure check is kept only for boundary precision and is not presented as protection against missed regions.

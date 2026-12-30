@@ -78,7 +78,7 @@ recon experiment replay artifacts/runs/my-run
 recon experiment relu-extraction --inputs 10 --hidden 20 --outputs 3
 recon experiment orientation --sizes 5 6 6 6 1
 recon experiment deep-extraction --sizes 4 5 4 2 --seeds 0 1 2
-recon experiment verification-power --seeds 0 1 2 --shifts 0 0.001 0.1
+recon experiment verification-power --seeds 0 1 2 --shifts 0 0.001 0.1 --fractions 0.01 0.0001
 ```
 
 `nonlinear-mlp` prints a JSON summary. `compare` writes `manifest.json`, `results.json` and `report.md` to a new directory. `replay` reruns the manifest, prints the recorded and current environment and the deviations, and exits non-zero when a budget or count differs or a metric moves beyond `--relative-tolerance`. `relu-extraction`, `orientation`, `deep-extraction` and `verification-power` print a JSON record of per-teacher outcomes; for `deep-extraction`, failures are recorded results and do not change the exit code.

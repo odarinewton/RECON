@@ -139,7 +139,9 @@ def _verification_power_command(args: argparse.Namespace) -> int:
     trials = [
         trial
         for teacher in TEACHERS
-        for trial in run_power_trials(teacher=teacher, seeds=args.seeds, shifts=args.shifts)
+        for trial in run_power_trials(
+            teacher=teacher, seeds=args.seeds, shifts=args.shifts, fractions=args.fractions
+        )
     ]
     record = {
         "experiment": "verification_power",
@@ -214,6 +216,7 @@ def main() -> None:
     power.add_argument(
         "--shifts", type=float, nargs="+", default=[0.0, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
     )
+    power.add_argument("--fractions", type=float, nargs="+", default=[1e-1, 1e-2, 1e-3, 1e-4, 1e-5])
     power.set_defaults(handler=_verification_power_command)
 
     args = parser.parse_args()
