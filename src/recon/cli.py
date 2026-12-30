@@ -16,6 +16,7 @@ from recon.experiments.orientation_benchmark import run_orientation_trial
 from recon.experiments.relu_extraction import run_extraction_trial
 from recon.experiments.report import render_report
 from recon.experiments.runner import build_manifest, compare_replay, run_trials, write_run
+from recon.experiments.verification_power import TEACHERS, run_power_trials
 from recon.extraction.activations import ACTIVATIONS
 
 
@@ -134,6 +135,21 @@ def _deep_extraction_command(args: argparse.Namespace) -> int:
     return 0  # failures are recorded results
 
 
+def _verification_power_command(args: argparse.Namespace) -> int:
+    trials = [
+        trial
+        for teacher in TEACHERS
+        for trial in run_power_trials(teacher=teacher, seeds=args.seeds, shifts=args.shifts)
+    ]
+    record = {
+        "experiment": "verification_power",
+        "software": software_record(),
+        "trials": [asdict(trial) for trial in trials],
+    }
+    print(canonical_json(record), end="")
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="recon", description="RECON research framework")
     parser.add_argument("--version", action="version", version=f"RECON {__version__}")
@@ -190,6 +206,15 @@ def main() -> None:
     deep.add_argument("--sizes", type=int, nargs="+", default=[4, 5, 4, 2])
     deep.add_argument("--seeds", type=int, nargs="+", default=list(range(10)))
     deep.set_defaults(handler=_deep_extraction_command)
+
+    power = experiment_commands.add_parser(
+        "verification-power", help="how often each verification check catches a shifted boundary"
+    )
+    power.add_argument("--seeds", type=int, nargs="+", default=list(range(20)))
+    power.add_argument(
+        "--shifts", type=float, nargs="+", default=[0.0, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
+    )
+    power.set_defaults(handler=_verification_power_command)
 
     args = parser.parse_args()
     if hasattr(args, "handler"):

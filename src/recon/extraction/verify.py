@@ -35,6 +35,36 @@ class Verification:
     starts: FloatArray
 
 
+@dataclass(frozen=True, slots=True)
+class PointCheck:
+    """Agreement of a candidate with the oracle on uniform random points."""
+
+    max_error: float
+    allowed_error: float
+    worst_points: FloatArray
+    points: int
+
+    @property
+    def passed(self) -> bool:
+        return self.max_error <= self.allowed_error
+
+
+def check_points(
+    oracle: CountingOracle,
+    predict: Predict,
+    rng: np.random.Generator,
+    settings: SearchSettings,
+    dimension: int,
+) -> PointCheck:
+    """Largest disagreement on ``verification_count`` points, and the worst offenders."""
+    x = rng.uniform(-settings.radius, settings.radius, (settings.verification_count, dimension))
+    y = oracle(x)
+    errors = np.abs(predict(x) - y).max(axis=1)
+    allowed = settings.verification_tolerance * (1.0 + float(np.abs(y).max()))
+    worst = x[np.argsort(errors)[::-1][: settings.counterexample_lines]]
+    return PointCheck(float(errors.max()), allowed, worst, len(x))
+
+
 def verify_candidate(
     oracle: CountingOracle,
     predict: Predict,
@@ -43,16 +73,12 @@ def verify_candidate(
     dimension: int,
 ) -> Verification:
     """Run the value check, then, if it passes, the structure check."""
-    x = rng.uniform(-settings.radius, settings.radius, (settings.verification_count, dimension))
-    y = oracle(x)
-    errors = np.abs(predict(x) - y).max(axis=1)
-    allowed = settings.verification_tolerance * (1.0 + float(np.abs(y).max()))
-    if errors.max() > allowed:
-        worst = x[np.argsort(errors)[::-1][: settings.counterexample_lines]]
-        return Verification(False, float(errors.max()), len(x), 0, worst)
+    points = check_points(oracle, predict, rng, settings, dimension)
+    if not points.passed:
+        return Verification(False, points.max_error, points.points, 0, points.worst_points)
     mismatches = kink_mismatches(oracle, predict, rng, settings, dimension)
     return Verification(
-        len(mismatches) == 0, float(errors.max()), len(x), len(mismatches), mismatches
+        len(mismatches) == 0, points.max_error, points.points, len(mismatches), mismatches
     )
 
 
