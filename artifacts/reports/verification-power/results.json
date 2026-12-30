@@ -1,0 +1,3204 @@
+{
+  "experiment": "verification_power",
+  "software": {
+    "blas": "scipy-openblas 0.3.34.237.2",
+    "machine": "x86_64",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "recon": "0.2.0",
+    "source_sha256": "e98c97fa5732ee4bfcdc8619edbbfdbe72b5da3df41a923b95a41b0ca06922b2"
+  },
+  "trials": [
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 372,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 728,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 494,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 565,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 483,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 380,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 329,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 326,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 553,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 414,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 326,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 454,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 560,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 578,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 787,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 824,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 610,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 632,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 499,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 480,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 381,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 464,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 294,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 691,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 460,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 420,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 403,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 599,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 689,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 471,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 415,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 425,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 455,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 2,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 467,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 618,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 451,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 630,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 600,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 545,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 300,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 406,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 449,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 260,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 375,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 3,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 492,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 407,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 695,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 575,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 668,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 509,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 313,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 448,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 576,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 471,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 328,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 4,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 501,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 756,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 690,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 768,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 657,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 742,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 719,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 387,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 464,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 651,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 557,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 5,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 514,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 780,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 749,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 768,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 753,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 731,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 753,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 640,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 661,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 574,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 427,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 6,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 672,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 755,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 834,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 859,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 895,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 685,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 692,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 430,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 632,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 509,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 731,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 480,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 643,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 622,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 655,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 532,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 561,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 379,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 461,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 464,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 459,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 484,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 8,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 554,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 1234,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 742,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 1020,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 723,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 766,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 744,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 851,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 476,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 395,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 676,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 378,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 602,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 557,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 690,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 620,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 554,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 607,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 433,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 409,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 401,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 360,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 10,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 742,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 646,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 640,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 717,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 557,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 747,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 531,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 474,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 469,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 548,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 496,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 609,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 570,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 808,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 803,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 951,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 684,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 949,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 542,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 547,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 577,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 572,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 12,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 677,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 519,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 666,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 511,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 606,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 583,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 747,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 538,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 618,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 614,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 552,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 659,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 750,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 566,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 653,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 706,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 904,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 510,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 521,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 519,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 601,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 359,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 482,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 568,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 425,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 615,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 576,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 422,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 501,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 519,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 342,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 420,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 392,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 559,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 415,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 700,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 858,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 837,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 630,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 721,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 421,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 589,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 590,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 390,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 16,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 442,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 480,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 676,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 583,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 484,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 522,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 348,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 278,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 451,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 323,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 397,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 17,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 551,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 547,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 713,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 560,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 442,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 730,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 479,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 528,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 414,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 477,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 505,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 18,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 596,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.0,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 602,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 604,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 671,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 705,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 582,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 638,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.1,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 447,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.01,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 603,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 475,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.0001,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 543,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 1e-05,
+      "teacher": "one-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 124,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 238,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 232,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 203,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 203,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 154,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 158,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 337,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 213,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 170,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 251,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 0,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 182,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 279,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 197,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 204,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 341,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 466,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 134,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 159,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 159,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 196,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 189,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 1,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 82,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 91,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 81,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 84,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 81,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 99,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 81,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 83,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 82,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 81,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 94,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 7,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 189,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 469,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 310,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 372,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 347,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 401,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 336,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 310,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 142,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 279,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 519,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 9,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 113,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 159,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 189,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 200,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 173,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 195,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 161,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 137,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 172,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 136,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 119,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 11,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 138,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 219,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 198,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 149,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 146,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 114,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 148,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 196,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 128,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 133,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 149,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 13,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 178,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 299,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 293,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 341,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 380,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 346,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 290,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 247,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 210,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 248,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 362,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 14,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 263,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 389,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 351,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 293,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 268,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": true,
+      "kink_queries": 377,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 216,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 187,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 125,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 215,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 158,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 15,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 410,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.0,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 325,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 258,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 232,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 183,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "shift",
+      "kink_detected": false,
+      "kink_queries": 401,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": true,
+      "kink_queries": 271,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.1,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 292,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.01,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 324,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 259,
+      "point_detected": false,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 0.0001,
+      "teacher": "two-hidden-layer"
+    },
+    {
+      "kind": "cap",
+      "kink_detected": false,
+      "kink_queries": 277,
+      "point_detected": true,
+      "point_queries": 5000,
+      "seed": 19,
+      "size": 1e-05,
+      "teacher": "two-hidden-layer"
+    }
+  ]
+}

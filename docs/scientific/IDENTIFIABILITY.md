@@ -31,3 +31,6 @@ For the affine relation \(\Delta V=W\Delta U\), only directions spanned by obser
 ## Relevant literature
 
 See [the literature review](../research/literature_review.md) for primary work on local ReLU identifiability, activation symmetries and black-box parameter recovery. In particular, Expand-and-Cluster (Martinelli et al., 2024) is a directly relevant comparator that RECON must evaluate against before making novelty claims.
+
+## Known results for ReLU networks
+For architectures with non-increasing widths, Phuong and Lampert (ICLR 2020) show that permutation and positive rescaling of units are the only function-preserving transformations, within the class of networks their paper defines. Parameter-level recovery up to those symmetries is therefore well posed there. The architectures used in RECON's benchmarks widen (for example 4 to 5 units), so that theorem does not cover them, and RECON claims behaviour recovery only. Testing parameter-level agreement on non-increasing teachers is listed in the [cross-disciplinary leads](../research/CROSS_DISCIPLINARY_LEADS.md).

@@ -4,8 +4,10 @@ Value check: agreement on uniform random points. It misses a mistake confined to
 region, which in five dimensions is easy to hide from thousands of points.
 
 Structure check: on random segments the oracle and the candidate must have the same kinks.
-Querying the candidate is free, so the check costs only the oracle's own line searches, and
-a mismatch names the place where a unit is missing, spurious or misplaced.
+Querying the candidate is free, so the check costs only the oracle's own line searches.
+Measured in docs/research/VERIFICATION_FINDINGS.md: it is far more sensitive than points
+to a slightly misplaced boundary of a flat unit, but it gives no protection against a small
+hidden region, which random segments reach even less often than random points.
 """
 
 from __future__ import annotations
