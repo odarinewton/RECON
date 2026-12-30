@@ -11,9 +11,11 @@ from recon.contracts import (
 from recon.extraction import (
     ACTIVATIONS,
     ActivationSpec,
+    DeepExtractionError,
     DeepReluConfig,
     DeepReluResult,
     ExtractionError,
+    FailureReport,
     OrientationResult,
     Reflection,
     ReluExtractionConfig,
@@ -30,9 +32,11 @@ __version__ = "0.2.0"
 __all__ = [
     "ACTIVATIONS",
     "ActivationSpec",
+    "DeepExtractionError",
     "DeepReluConfig",
     "DeepReluResult",
     "ExtractionError",
+    "FailureReport",
     "MLPArchitecture",
     "MLPFitConfig",
     "MLPFitResult",

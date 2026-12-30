@@ -1,7 +1,13 @@
 """Adaptive-query reconstruction for restricted, explicitly declared model classes."""
 
 from recon.extraction.activations import ACTIVATIONS, ActivationSpec, Reflection
-from recon.extraction.deep import DeepReluConfig, DeepReluResult, extract_relu_network
+from recon.extraction.deep import (
+    DeepExtractionError,
+    DeepReluConfig,
+    DeepReluResult,
+    FailureReport,
+    extract_relu_network,
+)
 from recon.extraction.errors import ExtractionError
 from recon.extraction.orientation import OrientationResult, recover_last_layer_orientations
 from recon.extraction.relu import (
@@ -13,9 +19,11 @@ from recon.extraction.relu import (
 __all__ = [
     "ACTIVATIONS",
     "ActivationSpec",
+    "DeepExtractionError",
     "DeepReluConfig",
     "DeepReluResult",
     "ExtractionError",
+    "FailureReport",
     "OrientationResult",
     "Reflection",
     "ReluExtractionConfig",

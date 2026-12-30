@@ -54,7 +54,7 @@ from recon import DeepReluConfig, DeepReluResult, extract_relu_network
 result: DeepReluResult = extract_relu_network(oracle, input_dimension=4, config=DeepReluConfig())
 ```
 
-`extract_relu_network` is experimental. It handles up to two hidden layers and needs at least two inputs. `DeepReluResult` holds `feature_map`, `output_weights`, `layer_sizes`, `oracle_queries`, `lines_searched`, `max_verification_error`, `verification_points` and `undetected_region_fraction`, and provides `predict`. It succeeds on only some teachers; `ExtractionError` means no candidate verified.
+`extract_relu_network` is experimental. It handles up to two hidden layers and needs at least two inputs. `DeepReluResult` holds `feature_map`, `output_weights`, `layer_sizes`, `oracle_queries`, `lines_searched`, `max_verification_error`, `verification_points` and `undetected_region_fraction`, and provides `predict`. It succeeds on only some teachers; `DeepExtractionError` (an `ExtractionError`) means no candidate verified, and its `report` is a `FailureReport` with the last attempt's maximum error, kink mismatches, unit counts, free coordinates, value-fit residual and count of inconsistent components.
 
 ```python
 from recon import (

@@ -79,6 +79,38 @@ class DeepReluConfig(SearchSettings):
 
 
 @dataclass(frozen=True, slots=True)
+class FailureReport:
+    """Why the last candidate was rejected, as numbers instead of prose."""
+
+    max_error: float
+    kink_mismatches: int
+    first_layer_units: int
+    second_layer_units: int
+    free_coordinates: int
+    fit_rms: float
+    inconsistent_components: int
+    lines: int
+    queries: int
+
+    def message(self) -> str:
+        return (
+            f"verification failed: max error {self.max_error:.3e}, {self.kink_mismatches} kink "
+            f"mismatches; {self.first_layer_units} first-layer and {self.second_layer_units} "
+            f"second-layer units, {self.free_coordinates} free coordinates fitted from values "
+            f"(rms {self.fit_rms:.1e}), {self.inconsistent_components} inconsistent components; "
+            f"{self.lines} lines and {self.queries} queries"
+        )
+
+
+class DeepExtractionError(ExtractionError):
+    """No candidate verified; ``report`` says what the last attempt looked like."""
+
+    def __init__(self, report: FailureReport) -> None:
+        super().__init__(report.message())
+        self.report = report
+
+
+@dataclass(frozen=True, slots=True)
 class DeepReluResult:
     """Functionally equivalent candidate and the evidence gathered for it."""
 
@@ -161,14 +193,22 @@ def extract_relu_network(
                 verdict.points,
             )
         starts = verdict.starts
-    raise ExtractionError(_failure_message(verdict, candidate.summary, lines, counted.queries))
+    raise DeepExtractionError(_failure_report(verdict, candidate, lines, counted.queries))
 
 
-def _failure_message(verdict: Verification, summary: str, lines: int, queries: int) -> str:
-    return (
-        f"verification failed: max error {verdict.max_error:.3e}, "
-        f"{verdict.kink_mismatches} kink mismatches; {summary}; "
-        f"{lines} lines and {queries} queries"
+def _failure_report(
+    verdict: Verification, candidate: _Candidate, lines: int, queries: int
+) -> FailureReport:
+    return FailureReport(
+        max_error=verdict.max_error,
+        kink_mismatches=verdict.kink_mismatches,
+        first_layer_units=candidate.layer_sizes[0],
+        second_layer_units=candidate.layer_sizes[1],
+        free_coordinates=candidate.free_coordinates,
+        fit_rms=candidate.fit_rms,
+        inconsistent_components=candidate.inconsistent_components,
+        lines=lines,
+        queries=queries,
     )
 
 
@@ -262,11 +302,13 @@ def _persists(
 
 @dataclass(frozen=True, slots=True)
 class _Candidate:
-    """A round's feature map, the units it holds per hidden layer, and a one-line account."""
+    """A round's feature map and what building it involved."""
 
     feature_map: ReluFeatureMap
     layer_sizes: tuple[int, int]
-    summary: str
+    free_coordinates: int
+    fit_rms: float
+    inconsistent_components: int
 
 
 def _candidate(
@@ -296,11 +338,7 @@ def _candidate(
         fitted = fit_in_subspaces(first, bases, x, oracle(x), rng)
         rows, rms = list(fitted.rows), fitted.rms_error
     full = first.extended(np.stack(rows)) if rows else first
-    summary = (
-        f"{len(confirmed)} first-layer and {len(rows)} second-layer units, {free} free "
-        f"coordinates fitted from values (rms {rms:.1e}), {inconsistent} inconsistent components"
-    )
-    return _Candidate(full, (len(confirmed), len(rows)), summary)
+    return _Candidate(full, (len(confirmed), len(rows)), free, rms, inconsistent)
 
 
 def _second_layer_subspaces(
