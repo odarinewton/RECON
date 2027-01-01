@@ -10,7 +10,7 @@ RECON is a research framework and a Python library. As software, it takes a func
 
 ## Results
 
-Two recorded experiments. Every number and plot is regenerated from the committed artifacts by `python scripts/make_figures.py`; no figure is hand-edited.
+Three recorded experiments, the last of them experimental. Every number and plot is regenerated from the committed artifacts by `python scripts/make_figures.py`; no figure is hand-edited.
 
 ![Figure 1: paired held-out error of extraction and gradient fitting on one-hidden-layer ReLU teachers](docs/figures/fig1_relu_extraction.png)
 
@@ -20,14 +20,19 @@ Two recorded experiments. Every number and plot is regenerated from the committe
 
 **Figure 2. Last-layer orientation (sign) recovery on 5→6→6→6→1 teachers.** 50 random teachers per activation, true upstream layers supplied, last-layer directions given up to random sign. Across 1,800 units no verdict was wrong. Units that never switch on the sampled data are reported as unidentifiable, since no method seeing only that data could tell. For tanh and sigmoid a flipped unit is an exact symmetry of the network, so orientation is a gauge freedom and is reported as one. *Exact float64 oracle; layers feeding another nonlinear layer remain unsolved.*
 
+![Figure 3: success rate and failure modes of two-hidden-layer extraction on random ReLU teachers](docs/figures/fig3_deep_extraction.png)
+
+**Figure 3. Two-hidden-layer ReLU extraction (experimental).** Share of random teachers (10 to 20 per size) that were extracted and passed verification, with 95% Wilson intervals; "imprecise" counts verified candidates with an error above 1e-5 on independent points (the worst is 1e-3, at 5→6→6→1). Panel (b) classifies every rejected run from its structured failure report, judged against the units that actually cross the domain; a run can show several modes. Success falls from about half at 2→3→3→1 to about one in six at larger sizes, and first-layer classification errors, merged units and a value fit that does not converge are the main failures. With the BLAS kernel pinned, the 2→3→3→1 run is identical bit for bit on three different CPUs. *Exact float64 oracle; a prototype, not a general reconstruction method.*
+
 | Experiment | Setting | Headline | Artifact |
 |---|---|---|---|
 | ReLU extraction | 2→8→1, 10 seeds | median MSE 2.4e-19 vs 1.7e-3 (gradient fit) at ≈5,400 queries | [`2x8x1.json`](artifacts/reports/relu-extraction/2x8x1.json) |
 | ReLU extraction | 10→20→3, 5 seeds | median MSE 2.6e-17 vs 6.0e-2 at ≈36,000 queries | [`10x20x3.json`](artifacts/reports/relu-extraction/10x20x3.json) |
 | Orientation recovery | 5→6→6→6→1, 6 activations × 50 seeds | 0 wrong; 173 / 177 / 202 / 257 of 300 units judged for ReLU / leaky ReLU / softplus / SiLU | [`5-6-6-6-1.json`](artifacts/reports/orientation/5-6-6-6-1.json) |
 | Orientation recovery | 5→8→6→1, same grid | 0 wrong; 236 / 243 / 282 / 287 judged | [`5-8-6-1.json`](artifacts/reports/orientation/5-8-6-1.json) |
+| Two-hidden-layer extraction | 2→3→3→1 to 5→6→6→1, 10 to 20 random teachers per size | 11/20, 3/20, 3/20 and 2/10 extracted and verified; the worst verified held-out error is 1e-3 | [`deep-extraction/`](artifacts/reports/deep-extraction) |
 
-Interpretation, limits and the controls still owed are in the [ReLU extraction findings](docs/research/RELU_EXTRACTION_FINDINGS.md), the [orientation findings](docs/research/ORIENTATION_FINDINGS.md) and the [H1b experiment plan](docs/research/H1B_EXPERIMENT_PLAN.md).
+Interpretation, limits and the controls still owed are in the [ReLU extraction findings](docs/research/RELU_EXTRACTION_FINDINGS.md), the [orientation findings](docs/research/ORIENTATION_FINDINGS.md), the [two-hidden-layer findings](docs/research/DEEP_EXTRACTION_FINDINGS.md) and the [H1b experiment plan](docs/research/H1B_EXPERIMENT_PLAN.md).
 
 ## Try it
 

@@ -5,12 +5,14 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 import numpy as np
+from numpy.typing import NDArray
 
 from recon.experiments.teachers import random_teacher
 from recon.extraction.activations import ACTIVATIONS
 from recon.extraction.deep import DeepExtractionError, DeepReluConfig, extract_relu_network
 from recon.extraction.errors import ExtractionError
 
+FloatArray = NDArray[np.float64]
 VALUE_FIT_CONVERGED = 1e-6  # rms residual of the value fit below which it counts as converged
 
 
@@ -52,20 +54,47 @@ def run_deep_trial(
     )
 
 
-def failure_modes(layer_sizes: tuple[int, ...], report: dict[str, float]) -> frozenset[str]:
+def visible_units(
+    layer_sizes: tuple[int, ...],
+    seed: int,
+    *,
+    radius: float = 3.0,
+    samples: int = 100_000,
+    minimum: int = 10,
+) -> tuple[int, int]:
+    """Hidden units of the seeded teacher whose boundary crosses the domain.
+
+    A unit that never switches on the sampled domain cannot be found by any method that
+    sees only that domain, so failures are judged against these counts, not the width.
+    """
+    teacher = random_teacher(layer_sizes, ACTIVATIONS["relu"], seed)
+    x = np.random.default_rng(seed).uniform(-radius, radius, (samples, layer_sizes[0]))
+    first = x @ teacher.weights[0] + teacher.biases[0]
+    second = np.maximum(first, 0.0) @ teacher.weights[1] + teacher.biases[1]
+    first_visible, second_visible = (_visible(pre, minimum) for pre in (first, second))
+    return first_visible, second_visible
+
+
+def _visible(pre_activations: FloatArray, minimum: int) -> int:
+    """Units whose pre-activation takes each sign on at least ``minimum`` samples."""
+    both = (pre_activations > 0).sum(axis=0) >= minimum
+    both &= (pre_activations < 0).sum(axis=0) >= minimum
+    return int(both.sum())
+
+
+def failure_modes(visible: tuple[int, int], report: dict[str, float]) -> frozenset[str]:
     """Which of the known failure modes a rejected run showed; a run can show several."""
-    true_first, true_second = layer_sizes[1], layer_sizes[2]
     modes = set()
     if report["fit_rms"] > VALUE_FIT_CONVERGED:
         modes.add("value fit did not converge")
     if report["inconsistent_components"] > 0:
         modes.add("merged units (inconsistent component)")
-    if report["second_layer_units"] < true_second:
-        modes.add("fewer second-layer units than exist")
-    if report["second_layer_units"] > true_second:
-        modes.add("more second-layer units than exist")
-    if report["first_layer_units"] != true_first:
-        modes.add("wrong number of first-layer units")
+    if report["second_layer_units"] < visible[1]:
+        modes.add("fewer second-layer units than visible")
+    if report["second_layer_units"] > visible[1]:
+        modes.add("more second-layer units than visible")
+    if report["first_layer_units"] != visible[0]:
+        modes.add("first-layer count differs from visible")
     if not modes:
         modes.add("fit exact, structure complete, still rejected")
     return frozenset(modes)

@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.axes import Axes
 
-from recon.experiments.deep_extraction import failure_modes
+from recon.experiments.deep_extraction import failure_modes, visible_units
 
 plt.switch_backend("Agg")
 
@@ -179,9 +179,9 @@ def plot_deep_extraction() -> Path:
     modes = [
         "value fit did not converge",
         "merged units (inconsistent component)",
-        "fewer second-layer units than exist",
-        "more second-layer units than exist",
-        "wrong number of first-layer units",
+        "fewer second-layer units than visible",
+        "more second-layer units than visible",
+        "first-layer count differs from visible",
         "fit exact, structure complete, still rejected",
     ]
     colours = [ORANGE, "#CC79A7", BLUE, SKY, GREY, PALE]
@@ -205,10 +205,14 @@ def plot_deep_extraction() -> Path:
         imprecise = sum(t["heldout_max_error"] > 1e-5 for t in verified)
         label = f"{len(verified)}/{len(trials)}" + (f"\n{imprecise} imprecise" if imprecise else "")
         left.annotate(
-            label, (x, high), xytext=(0, 6), textcoords="offset points", ha="center", fontsize=8.5
+            label, (x, rate), xytext=(11, -4), textcoords="offset points", ha="left", fontsize=8.5
         )
     left.set_xticks(range(len(names)), names)
-    left.set_ylim(0, 1.12)
+    left.set_xlim(-0.5, len(names) + 0.45)
+    left.tick_params(axis="x", labelrotation=25, labelsize=9)
+    for label in left.get_xticklabels():
+        label.set_horizontalalignment("right")
+    left.set_ylim(0, 1.0)
     left.set_ylabel("Share of teachers extracted and verified")
     left.set_title("(a) Success, with 95% Wilson intervals", fontsize=10, loc="left")
     width = 0.8 / len(modes)
@@ -216,8 +220,10 @@ def plot_deep_extraction() -> Path:
         shares = []
         for record in records:
             rejected = [t for t in record["trials"] if t["report"] is not None]
+            sizes = tuple(record["architecture"])
             hits = sum(
-                mode in failure_modes(tuple(record["architecture"]), t["report"]) for t in rejected
+                mode in failure_modes(visible_units(sizes, t["seed"]), t["report"])
+                for t in rejected
             )
             shares.append(hits / len(rejected) if rejected else 0.0)
         right.bar(
@@ -228,6 +234,7 @@ def plot_deep_extraction() -> Path:
             label=mode,
         )
     right.set_xticks(range(len(names)), names)
+    right.tick_params(axis="x", labelsize=9)
     right.set_ylabel("Share of rejected runs showing the mode")
     right.set_ylim(0, 1)
     right.legend(fontsize=7.5, frameon=False, loc="upper left", bbox_to_anchor=(0.0, -0.12), ncol=2)
