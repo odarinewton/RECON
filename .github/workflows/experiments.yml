@@ -24,6 +24,8 @@ jobs:
     name: Two-hidden-layer extraction
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      OPENBLAS_CORETYPE: Haswell
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

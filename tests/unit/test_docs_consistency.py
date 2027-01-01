@@ -80,6 +80,8 @@ def test_supported_python_version_is_stated_once_and_agrees_everywhere():
     assert f"Python {pinned}" in read(ROOT / "README.md")
     workflows = "".join(read(p) for p in ROOT.glob(".github/workflows/*.yml"))
     assert "python-version-file: .python-version" in workflows
+    assert workflows.count("OPENBLAS_CORETYPE: Haswell") == 2  # CI and experiments
+    assert "OPENBLAS_CORETYPE=Haswell" in read(ROOT / "README.md")
     assert not re.search(r"python-version:\s*[\"']?3\.", workflows)
 
 

@@ -49,6 +49,9 @@ def _nonlinear_command(args: argparse.Namespace) -> int:
     return 0
 
 
+_ENVIRONMENT_KEYS = ("numpy", "blas", "cpu", "openblas_coretype", "machine", "platform")
+
+
 def _compare_command(args: argparse.Namespace) -> int:
     if args.output.exists():
         raise SystemExit(f"output directory already exists: {args.output}")
@@ -71,8 +74,15 @@ def _replay_command(args: argparse.Namespace) -> int:
         ("recorded", comparison.recorded_software),
         ("current ", comparison.current_software),
     ):
-        keys = ("numpy", "blas", "machine", "platform")
-        print(f"{label}: " + ", ".join(f"{k} {software.get(k, '?')}" for k in keys))
+        print(f"{label}: " + ", ".join(f"{k} {software.get(k, '?')}" for k in _ENVIRONMENT_KEYS))
+    differing = [
+        key
+        for key in _ENVIRONMENT_KEYS
+        if key in comparison.recorded_software
+        and comparison.recorded_software[key] != comparison.current_software.get(key)
+    ]
+    if differing:
+        print("environment differs in: " + ", ".join(differing) + " (chaotic stages may differ)")
     worst = comparison.worst()
     if worst is not None:
         print(

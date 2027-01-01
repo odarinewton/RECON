@@ -22,11 +22,15 @@
     9
   ],
   "software": {
-    "numpy": "2.5.5",
+    "blas": "scipy-openblas 0.3.34.481.7",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "openblas_coretype": "Haswell",
     "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
     "python": "3.12.3",
     "recon": "0.2.0",
-    "source_sha256": "bde729aa499fe0e17e1c39701552db7f283c1a38b78ab2ad7664106221e2340c"
+    "source_sha256": "d604611933b571c174f8daec27fa4e2bddd51a338858866e292b052c24e3cf92"
   },
   "spec": {
     "activation": "tanh",

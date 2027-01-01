@@ -59,3 +59,11 @@
 ## ADR-0013 — Portable split hashes
 
 **Status:** Accepted. The first CI replay on Windows failed with a split-hash mismatch: the hash covered oracle outputs bit-for-bit, and those come from `sin` and `cos`, which can differ in the last bit between platforms. Inputs, drawn by NumPy's `Generator`, are portable and stay bit-exact; outputs are now rounded to 8 decimals before hashing. Manifest schema is 1.1. Manifests recorded under 1.0 will report a split mismatch on replay and need re-recording, as the MVP 2.1 baseline was. Metrics were unchanged by the re-recording.
+
+## ADR-0014 — Pinned numerical environment
+
+**Status:** Accepted. The supported environment is Python 3.12 (`.python-version`) on Linux x86-64 with `OPENBLAS_CORETYPE=Haswell`; CI and the experiments workflow set the variable and the docs tell users to.
+
+**Why the kernel is pinned.** CI failed intermittently on a statistical test with no code change. Reproducing it showed that the BLAS kernel OpenBLAS selects from the CPU model changes which random teachers the two-layer extractor verifies. Locally, forcing Haswell, SkylakeX and Nehalem gave three different verified sets; the Haswell set matched one GitHub runner run exactly and the SkylakeX set matched another, so the runners had simply been given different CPU types. With one kernel pinned the outcome is identical across machines.
+
+**Consequences.** The MVP 2.1 baseline was re-recorded under the pin; budgets and counts were unchanged and its mean metrics moved by at most 3%, with the conclusion unchanged. The manifest now records the CPU model and the kernel override. Tests assert properties that hold under every kernel (a verified result is never grossly wrong, a success floor) and never rest on a particular seed succeeding. Other operating systems and CPU families remain deferred, not ruled out.

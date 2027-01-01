@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
@@ -102,7 +103,20 @@ def software_record() -> dict[str, str]:
         "blas": _blas_description(),
         "platform": platform.platform(),
         "machine": platform.machine(),
+        "cpu": _cpu_model(),
+        "openblas_coretype": os.environ.get("OPENBLAS_CORETYPE", "auto"),
     }
+
+
+def _cpu_model() -> str:
+    """CPU model name; OpenBLAS picks its kernels from it, which changes rounding."""
+    try:
+        for line in Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or "unknown"
 
 
 def _blas_description() -> str:

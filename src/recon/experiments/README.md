@@ -25,7 +25,7 @@ These functions are experimental comparators, not the proposed nonlinear RECON i
 | `teachers.py` | Random feed-forward teachers with known parameters |
 | `relu_extraction.py` | One-hidden-layer extraction against gradient fitting |
 | `orientation_benchmark.py` | Last-layer orientation recovery scored against ground truth |
-| `deep_extraction.py` | Two-hidden-layer extraction; failures are recorded as results |
+| `deep_extraction.py` | Two-hidden-layer extraction; failures are recorded as results with a structured report, and `failure_modes` classifies them |
 | `verification_power.py` | How often each verification check catches a deliberately doctored candidate |
 
 Failure modes: unknown method, oracle or manifest major version, split hash mismatch, existing output directory. To add a method, register it in `methods.py`.
@@ -38,6 +38,8 @@ Code version, dependency lock, oracle metadata, query policy, representation ver
 Calls public interfaces of observation, representation, relations, inference, architecture, compiler and validation. It may persist artifacts through a storage adapter. Scientific modules must not import this orchestration layer.
 
 ## Reproducibility
-A run is uniquely identified by its configuration and source artifacts. `replay` compares budgets, counts and hashes exactly, and metrics within a declared relative tolerance (default 1e-6, valid on the machine that recorded the run).
+A run is uniquely identified by its configuration and source artifacts. `replay` compares budgets, counts and hashes exactly, and metrics within a declared relative tolerance (default 1e-6). It also prints the recorded and current environment and names what differs.
 
-The supported environment is Python 3.12 on Linux. Measured across platforms, budgets and counts reproduced exactly, while trained-model metrics moved by about 0.5% (median) and up to about 15% (worst trial) between Linux x86, Windows and macOS arm64: last-bit BLAS differences grow over thousands of training steps. Cross-platform replay is deferred; when it is taken up it should compare aggregates across seeds, not single trials.
+The supported environment is Python 3.12 on Linux x86-64 with `OPENBLAS_CORETYPE=Haswell`. The variable matters: OpenBLAS picks its kernels from the CPU model, the kernels round differently, and training and fitting stages amplify that. Measured on the two-hidden-layer benchmark, which teachers verify depends on the kernel (Haswell: 11 of 20, SkylakeX: 9, Nehalem: a different 9), and two GitHub runners that landed on different CPU types reproduced the Haswell and SkylakeX sets exactly. Under one pinned kernel results are identical between machines. Budgets and counts reproduced exactly on every platform tried.
+
+Across operating systems, trained-model metrics moved by about 0.5% (median) and up to about 15% (worst trial) between Linux x86, Windows and macOS arm64. Cross-platform replay is deferred; when it is taken up it should compare aggregates across seeds, not single trials.

@@ -175,6 +175,7 @@ Controlled ablations separating query selection, relational representation and r
 ```bash
 python -m venv .venv
 . .venv/bin/activate
+export OPENBLAS_CORETYPE=Haswell   # makes recorded runs reproduce exactly on x86-64 Linux
 python -m pip install -e '.[dev]'
 pytest -m "not slow"   # quick checks; plain `pytest` also runs the slow scientific tests
 recon --version

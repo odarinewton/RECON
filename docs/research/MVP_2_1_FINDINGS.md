@@ -6,12 +6,12 @@ Source run: [report](../../artifacts/reports/mvp-2.1-baseline/report.md) (10 see
 
 | Method | Mean evaluation MSE |
 |---|---|
-| direct | 3.41e-05 |
-| combined (uses sampled pairs) | 1.83e-05 |
-| centred (no pairs) | 1.64e-05 |
-| relational | 1.65 (offset unidentified) |
+| direct | 3.31e-05 |
+| combined (uses sampled pairs) | 1.82e-05 |
+| centred (no pairs) | 1.67e-05 |
+| relational | 1.66 (offset unidentified) |
 
-Combined minus centred, paired by seed: 1.85e-06, bootstrap interval [-2.71e-07, 4.72e-06].
+Combined minus centred, paired by seed: 1.47e-06, bootstrap interval [-5.82e-07, 4.07e-06].
 
 ## Interpretation
 
@@ -21,7 +21,7 @@ Combined minus centred, paired by seed: 1.85e-06, bootstrap interval [-2.71e-07,
 
 ## Limitations
 
-One synthetic oracle, one supplied architecture, one learning rate and epoch budget, no noise. Wall-clock compute is not recorded. Replay was checked on one machine.
+One synthetic oracle, one supplied architecture, one learning rate and epoch budget, no noise. Wall-clock compute is not recorded. The run was recorded with `OPENBLAS_CORETYPE=Haswell`: on Linux x86-64 it then replays exactly, while under another BLAS kernel the same run's per-trial metrics move by about 2% (median) and up to 11%, and aggregate means by up to 3%. Budgets and counts do not move.
 
 ## Consequence for MVP 2.2
 

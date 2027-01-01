@@ -16,6 +16,8 @@ jobs:
   checks:
     name: Lint, types, tests and replay
     runs-on: ubuntu-latest
+    env:
+      OPENBLAS_CORETYPE: Haswell
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -9,12 +9,15 @@ random numbers, so the figures are a pure function of the recorded results.
 from __future__ import annotations
 
 import json
+import math
 from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.axes import Axes
+
+from recon.experiments.deep_extraction import failure_modes
 
 plt.switch_backend("Agg")
 
@@ -159,6 +162,82 @@ def plot_orientation() -> Path:
     return _save(figure, "fig2_orientation.png")
 
 
+def wilson_interval(successes: int, trials: int, z: float = 1.96) -> tuple[float, float]:
+    """Wilson score interval for a proportion; sensible at small counts and at 0 or 1."""
+    p = successes / trials
+    denominator = 1 + z * z / trials
+    centre = (p + z * z / (2 * trials)) / denominator
+    half = z * math.sqrt(p * (1 - p) / trials + z * z / (4 * trials * trials)) / denominator
+    return centre - half, centre + half
+
+
+def plot_deep_extraction() -> Path:
+    """Success rate by teacher size, and why the rejected runs were rejected."""
+    records = [load(path) for path in sorted((REPORTS / "deep-extraction").glob("*.json"))]
+    records.sort(key=lambda r: (r["architecture"][0], r["architecture"][1]))
+    names = ["→".join(str(v) for v in r["architecture"]) for r in records]
+    modes = [
+        "value fit did not converge",
+        "merged units (inconsistent component)",
+        "fewer second-layer units than exist",
+        "more second-layer units than exist",
+        "wrong number of first-layer units",
+        "fit exact, structure complete, still rejected",
+    ]
+    colours = [ORANGE, "#CC79A7", BLUE, SKY, GREY, PALE]
+    figure, (left, right) = plt.subplots(
+        1, 2, figsize=(11.0, 4.3), gridspec_kw={"width_ratios": [1, 1.5]}
+    )
+    for x, record in enumerate(records):
+        trials = record["trials"]
+        verified = [t for t in trials if t["failure"] is None]
+        low, high = wilson_interval(len(verified), len(trials))
+        rate = len(verified) / len(trials)
+        left.errorbar(
+            x,
+            rate,
+            yerr=[[rate - low], [high - rate]],
+            fmt="o",
+            color=BLUE,
+            capsize=5,
+            markersize=8,
+        )
+        imprecise = sum(t["heldout_max_error"] > 1e-5 for t in verified)
+        label = f"{len(verified)}/{len(trials)}" + (f"\n{imprecise} imprecise" if imprecise else "")
+        left.annotate(
+            label, (x, high), xytext=(0, 6), textcoords="offset points", ha="center", fontsize=8.5
+        )
+    left.set_xticks(range(len(names)), names)
+    left.set_ylim(0, 1.12)
+    left.set_ylabel("Share of teachers extracted and verified")
+    left.set_title("(a) Success, with 95% Wilson intervals", fontsize=10, loc="left")
+    width = 0.8 / len(modes)
+    for k, (mode, colour) in enumerate(zip(modes, colours, strict=True)):
+        shares = []
+        for record in records:
+            rejected = [t for t in record["trials"] if t["report"] is not None]
+            hits = sum(
+                mode in failure_modes(tuple(record["architecture"]), t["report"]) for t in rejected
+            )
+            shares.append(hits / len(rejected) if rejected else 0.0)
+        right.bar(
+            np.arange(len(records)) + (k - len(modes) / 2 + 0.5) * width,
+            shares,
+            width,
+            color=colour,
+            label=mode,
+        )
+    right.set_xticks(range(len(names)), names)
+    right.set_ylabel("Share of rejected runs showing the mode")
+    right.set_ylim(0, 1)
+    right.legend(fontsize=7.5, frameon=False, loc="upper left", bbox_to_anchor=(0.0, -0.12), ncol=2)
+    right.set_title(
+        "(b) Failure modes among rejected runs (a run can show several)", fontsize=10, loc="left"
+    )
+    figure.suptitle("Figure 3. Two-hidden-layer ReLU extraction on random teachers", y=1.02)
+    return _save(figure, "fig3_deep_extraction.png")
+
+
 def _save(figure: plt.Figure, name: str) -> Path:
     FIGURES.mkdir(parents=True, exist_ok=True)
     path = FIGURES / name
@@ -168,5 +247,5 @@ def _save(figure: plt.Figure, name: str) -> Path:
 
 
 if __name__ == "__main__":
-    for written in (plot_extraction(), plot_orientation()):
+    for written in (plot_extraction(), plot_orientation(), plot_deep_extraction()):
         print(written.relative_to(ROOT))
