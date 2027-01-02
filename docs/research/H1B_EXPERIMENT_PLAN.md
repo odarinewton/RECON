@@ -64,3 +64,13 @@ Records: [`deep-extraction-r100/`](../../artifacts/reports/deep-extraction-r100)
 
 Reading: a fit that will not converge is mostly a symptom of a wrong structure (merged or missing units), not of too few restarts, because no exact fit exists inside subspaces built from the wrong pieces. The residual of the fit is therefore a usable signal for repairing the structure, which is where effort goes next.
 
+
+## Multilayer accuracy switches (written before the run)
+Question: which change to the two-layer extractor raises the share of teachers reproduced accurately, judged by behaviour alone? "Accurate" means verified and a maximum error on 100,000 fresh points of at most 1e-5 times the output standard deviation. Variants: `retest` (a rejected first-layer plane is tested again once it gains kinks), `merge` (pieces join only if the joined group still has a solution), `polish` (all hidden rows refined jointly against values before verification), and `all`. Development seeds 0 to 19; untouched seeds 1000 to 1039.
+
+Predictions, fixed now, on the untouched seeds at 2-3-3-1:
+1. `retest` gains at least 2 accurate teachers of 40 over the baseline.
+2. `merge` changes little at 2-3-3-1 (within 2) and gains more at 4-5-4-2, where merged units are more common.
+3. `polish` changes the verified count little, and every verified candidate becomes accurate except at most one.
+
+Decision rule: a switch is adopted only if it gains accurate teachers on the untouched seeds at two sizes or more and loses none of the sizes by more than 2.

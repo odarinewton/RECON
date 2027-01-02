@@ -17,7 +17,7 @@ the original weights.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from numpy.typing import NDArray
@@ -35,7 +35,7 @@ from recon.extraction.errors import ExtractionError
 from recon.extraction.features import ReluFeatureMap
 from recon.extraction.fit import fit_output_weights
 from recon.extraction.probe import measure_jump, probe_segment, random_segment
-from recon.extraction.refine import fit_in_subspaces
+from recon.extraction.refine import fit_in_subspaces, polish_features
 from recon.extraction.settings import SearchSettings
 from recon.extraction.verify import Verification, verify_candidate
 from recon.observation.oracle import CountingOracle
@@ -64,6 +64,10 @@ class DeepReluConfig(SearchSettings):
     max_free_coordinates: int = 400
     fit_restarts: int = 20
     fit_iterations: int = 60
+    # Experimental switches, off by default so recorded runs are unchanged.
+    retest_rejected: bool = False
+    consistent_merge: bool = False
+    polish_iterations: int = 0
 
     def __post_init__(self) -> None:
         SearchSettings.__post_init__(self)
@@ -173,7 +177,7 @@ def extract_relu_network(
     rng = np.random.default_rng(settings.seed)
     kinks = _Kinks([], [])
     confirmed: list[FloatArray] = []
-    rejected: list[FloatArray] = []
+    rejected: list[tuple[FloatArray, int]] = []
     starts = np.empty((0, input_dimension))
     lines = 0
     for round_index in range(settings.refinement_rounds + 1):
@@ -182,6 +186,8 @@ def extract_relu_network(
         pieces = _pieces(kinks, input_dimension, settings)
         _confirm_first_layer(counted, pieces, confirmed, rejected, input_dimension, rng, settings)
         candidate = _candidate(counted, pieces, confirmed, input_dimension, rng, settings)
+        if settings.polish_iterations:
+            candidate = _polished(counted, candidate, rng, settings)
         weights = fit_output_weights(counted, candidate.feature_map, rng, settings.radius)
         verdict = verify_candidate(
             counted, candidate.feature_map.predictor(weights), rng, settings, input_dimension
@@ -256,7 +262,7 @@ def _confirm_first_layer(
     oracle: CountingOracle,
     pieces: list[Piece],
     confirmed: list[FloatArray],
-    rejected: list[FloatArray],
+    rejected: list[tuple[FloatArray, int]],
     dimension: int,
     rng: np.random.Generator,
     settings: DeepReluConfig,
@@ -266,7 +272,14 @@ def _confirm_first_layer(
         if piece.count < settings.min_cluster:
             continue
         known = unit_planes(confirmed, dimension)
-        refused = np.array(rejected).reshape(-1, dimension + 1)
+        # With retesting, a rejection lapses once the plane has gained new kinks.
+        refused = np.array(
+            [
+                plane
+                for plane, count in rejected
+                if not settings.retest_rejected or piece.count <= count
+            ]
+        ).reshape(-1, dimension + 1)
         if coincides(piece.plane, known, settings.match_tolerance) or coincides(
             piece.plane, refused, settings.match_tolerance
         ):
@@ -274,7 +287,7 @@ def _confirm_first_layer(
         if _persists(oracle, piece, dimension, rng, settings):
             confirmed.append(piece.row)
         else:
-            rejected.append(piece.plane)
+            rejected.append((piece.plane, piece.count))
 
 
 def _persists(
@@ -353,6 +366,22 @@ def _candidate(
     return _Candidate(full, (len(confirmed), len(rows)), free, rms, inconsistent)
 
 
+def _polished(
+    oracle: CountingOracle,
+    candidate: _Candidate,
+    rng: np.random.Generator,
+    settings: DeepReluConfig,
+) -> _Candidate:
+    """Refine every hidden row jointly against fresh oracle values."""
+    features = candidate.feature_map
+    if not features.layers:
+        return candidate
+    samples = 8 * features.dimension + 200
+    x = rng.uniform(-settings.radius, settings.radius, (samples, features.input_dimension))
+    polished = polish_features(features, x, oracle(x), iterations=settings.polish_iterations)
+    return replace(candidate, feature_map=polished)
+
+
 def _second_layer_subspaces(
     pieces: list[Piece],
     confirmed: list[FloatArray],
@@ -370,7 +399,13 @@ def _second_layer_subspaces(
     inconsistent = 0
     if remaining:
         planes = np.stack([piece.plane for piece in remaining])
-        for component in bend_components(planes, boundaries, settings.match_tolerance):
+
+        def consistent(group: list[int]) -> bool:
+            members = [remaining[index] for index in group]
+            return neuron_subspace(members, first, settings.rank_tolerance) is not None
+
+        accept = consistent if settings.consistent_merge else None
+        for component in bend_components(planes, boundaries, settings.match_tolerance, accept):
             members = [remaining[index] for index in component]
             basis = neuron_subspace(members, first, settings.rank_tolerance)
             if basis is None:

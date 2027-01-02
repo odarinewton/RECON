@@ -1,0 +1,37 @@
+import numpy as np
+
+from recon.experiments.deep_extraction import config_overrides
+from recon.extraction.assign import bend_components
+from recon.extraction.features import ReluFeatureMap
+from recon.extraction.refine import polish_features
+
+
+def test_boolean_switches_parse_as_booleans():
+    assert config_overrides(["consistent_merge=false", "retest_rejected=true"]) == {
+        "consistent_merge": False,
+        "retest_rejected": True,
+    }
+
+
+def test_a_refused_merge_keeps_pieces_apart():
+    boundary = np.array([0.6, 0.8, -0.2]) / np.linalg.norm([0.6, 0.8, -0.2])
+    first = np.array([1.0, 0.2, 0.3]) / np.linalg.norm([1.0, 0.2, 0.3])
+    bent = (first + 0.7 * boundary) / np.linalg.norm(first + 0.7 * boundary)
+    planes = np.stack([first, bent])
+    assert len(bend_components(planes, boundary[None, :], 1e-6)) == 1
+    assert len(bend_components(planes, boundary[None, :], 1e-6, lambda group: False)) == 2
+
+
+def test_polishing_recovers_slightly_misplaced_units():
+    rng = np.random.default_rng(0)
+    rows = rng.normal(size=(3, 3))
+    truth = ReluFeatureMap(2).extended(rows)
+    x = rng.uniform(-3, 3, (300, 2))
+    y = truth.values(x) @ rng.normal(size=(truth.dimension, 1))
+    rough = ReluFeatureMap(2).extended(rows + 1e-3 * rng.normal(size=rows.shape))
+
+    def error(feature_map):
+        design = feature_map.values(x)
+        return np.abs(design @ np.linalg.lstsq(design, y, rcond=None)[0] - y).max()
+
+    assert error(polish_features(rough, x, y, iterations=30)) < 0.01 * error(rough)

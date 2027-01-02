@@ -12,6 +12,7 @@ connected components are neurons.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -83,7 +84,10 @@ def coincides(plane: FloatArray, others: FloatArray, tolerance: float) -> bool:
 
 
 def bend_components(
-    planes: FloatArray, boundaries: FloatArray, tolerance: float
+    planes: FloatArray,
+    boundaries: FloatArray,
+    tolerance: float,
+    accept: Callable[[list[int]], bool] | None = None,
 ) -> list[list[int]]:
     """Connected components of pieces related by a bend across a known boundary.
 
@@ -106,7 +110,14 @@ def bend_components(
         cosine = np.abs(directions @ directions.T)
         sine = np.sqrt(np.clip(1.0 - cosine**2, 0.0, None))
         for a, b in zip(*np.nonzero(np.triu(sine < tolerance, k=1)), strict=True):
-            parent[find(int(usable[a]))] = find(int(usable[b]))
+            left, right = find(int(usable[a])), find(int(usable[b]))
+            if left == right:
+                continue
+            if accept is not None and not accept(
+                [i for i in range(len(planes)) if find(i) in (left, right)]
+            ):
+                continue
+            parent[left] = right
     groups: dict[int, list[int]] = {}
     for index in range(len(planes)):
         groups.setdefault(find(index), []).append(index)

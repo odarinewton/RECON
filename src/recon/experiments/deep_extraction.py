@@ -45,6 +45,11 @@ def config_overrides(assignments: list[str]) -> dict[str, Any]:
             raise ValueError(
                 f"unknown or malformed override {assignment!r}; fields: {sorted(scalar)}"
             )
+        if "bool" in str(scalar[key]):
+            if text not in ("true", "false"):
+                raise ValueError(f"{key} takes true or false, got {text!r}")
+            overrides[key] = text == "true"
+            continue
         overrides[key] = (
             None
             if text == "none"

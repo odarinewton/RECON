@@ -74,6 +74,34 @@ def fit_in_subspaces(
     return SubspaceFit(rows_of(best_theta), float(np.sqrt(best_cost / outputs.size)))
 
 
+def polish_features(
+    feature_map: ReluFeatureMap,
+    inputs: FloatArray,
+    outputs: FloatArray,
+    *,
+    iterations: int,
+) -> ReluFeatureMap:
+    """Refine all hidden rows at once; output weights are eliminated by least squares."""
+    shapes = [rows.shape for rows in feature_map.layers]
+    edges = np.cumsum([0, *[a * b for a, b in shapes]])
+
+    def build(theta: FloatArray) -> ReluFeatureMap:
+        layers = tuple(
+            theta[start:stop].reshape(shape)
+            for shape, start, stop in zip(shapes, edges[:-1], edges[1:], strict=True)
+        )
+        return ReluFeatureMap(feature_map.input_dimension, layers)
+
+    def residual(theta: FloatArray) -> FloatArray:
+        design = build(theta).values(inputs)
+        weights = least_squares(design, outputs)[0]
+        return np.asarray((outputs - design @ weights).ravel())
+
+    start = np.concatenate([rows.ravel() for rows in feature_map.layers])
+    theta, _ = _levenberg_marquardt(residual, start, iterations, 1e-20 * outputs.size)
+    return build(theta)
+
+
 def _levenberg_marquardt(
     residual: Callable[[FloatArray], FloatArray],
     theta: FloatArray,

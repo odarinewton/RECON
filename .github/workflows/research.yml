@@ -1,0 +1,41 @@
+name: Research ablation
+on:
+  push:
+    branches: ["research/**"]
+permissions:
+  contents: write
+env:
+  OPENBLAS_CORETYPE: Haswell
+jobs:
+  ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, retest, merge, polish, all]
+        sizes: ["2 3 3 1", "3 4 4 1", "4 5 4 2"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version-file: .python-version}
+      - run: python -m pip install -e . numpy==2.6.0
+      - run: mkdir -p out && python scripts/ablation.py ${{ matrix.variant }} ${{ matrix.sizes }} | tee "out/${{ matrix.variant }}-${{ strategy.job-index }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ablation-${{ strategy.job-index }}
+          path: out
+  publish:
+    needs: ablation
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with: {path: research-results, merge-multiple: true}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research-results
+          git commit -m "Ablation results, run ${{ github.run_id }}"
+          git push origin HEAD:${{ github.ref_name }}
