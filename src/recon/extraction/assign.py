@@ -31,13 +31,26 @@ class Piece:
     point: FloatArray  # one measured kink on the patch
     normal: FloatArray  # unit gradient direction measured at ``point``
     count: int
+    column: FloatArray | None = None  # output response to the slope jump at ``point``
+
+    @property
+    def signature(self) -> FloatArray:
+        """Unit output response. A unit feeding a linear readout has the same one everywhere."""
+        if self.column is None:
+            raise ValueError("this piece was built without an output response")
+        return np.asarray(self.column / np.linalg.norm(self.column))
 
     @property
     def plane(self) -> FloatArray:
         return np.asarray(self.row / np.linalg.norm(self.row))
 
 
-def cluster_pieces(points: FloatArray, normals: FloatArray, tolerance: float) -> list[Piece]:
+def cluster_pieces(
+    points: FloatArray,
+    normals: FloatArray,
+    tolerance: float,
+    columns: FloatArray | None = None,
+) -> list[Piece]:
     """Cluster kinks whose measured planes coincide; planes are compared up to sign."""
     rows = np.column_stack((normals, -np.einsum("nd,nd->n", normals, points)))
     planes = rows / np.linalg.norm(rows, axis=1, keepdims=True)
@@ -64,7 +77,8 @@ def cluster_pieces(points: FloatArray, normals: FloatArray, tolerance: float) ->
         first = group[0]
         averaged = np.mean([s * rows[i] for i, s in zip(group, group_signs, strict=True)], axis=0)
         averaged = averaged / np.linalg.norm(averaged[:-1])
-        pieces.append(Piece(averaged, points[first], normals[first], len(group)))
+        column = None if columns is None else columns[first]
+        pieces.append(Piece(averaged, points[first], normals[first], len(group), column))
     return pieces
 
 
@@ -88,6 +102,8 @@ def bend_components(
     boundaries: FloatArray,
     tolerance: float,
     accept: Callable[[list[int]], bool] | None = None,
+    signatures: FloatArray | None = None,
+    signature_tolerance: float = 1e-4,
 ) -> list[list[int]]:
     """Connected components of pieces related by a bend across a known boundary.
 
@@ -102,6 +118,24 @@ def bend_components(
             item = parent[item]
         return item
 
+    agree = np.ones((len(planes), len(planes)), dtype=bool)
+    if signatures is not None:
+        gaps = np.linalg.norm(signatures[:, None, :] - signatures[None, :, :], axis=2)
+        agree = gaps < signature_tolerance
+        # With two or more outputs a shared response direction identifies the unit by itself.
+        # With one output it is only a sign, which can veto a merge but never propose one.
+        if signatures.shape[1] > 1:
+            for a, b in zip(*np.nonzero(np.triu(agree, k=1)), strict=True):
+                left, right = find(int(a)), find(int(b))
+                # A first-layer unit seen where one later unit is active shares its
+                # direction, so a proposed link must still leave a solvable system.
+                if left == right or (
+                    accept is not None
+                    and not accept([i for i in range(len(planes)) if find(i) in (left, right)])
+                ):
+                    continue
+                parent[left] = right
+
     for boundary in boundaries:
         residual = planes - np.outer(planes @ boundary, boundary)
         norms = np.linalg.norm(residual, axis=1)
@@ -111,7 +145,7 @@ def bend_components(
         sine = np.sqrt(np.clip(1.0 - cosine**2, 0.0, None))
         for a, b in zip(*np.nonzero(np.triu(sine < tolerance, k=1)), strict=True):
             left, right = find(int(usable[a])), find(int(usable[b]))
-            if left == right:
+            if left == right or not agree[usable[a], usable[b]]:
                 continue
             if accept is not None and not accept(
                 [i for i in range(len(planes)) if find(i) in (left, right)]

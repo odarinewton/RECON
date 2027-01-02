@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, retest, merge, polish, all]
-        sizes: ["2 3 3 1", "3 4 4 1", "4 5 4 2"]
+        variant: [baseline, signature, signature_all]
+        sizes: ["2 3 3 1", "3 4 4 1", "4 5 4 2", "3 4 4 3", "5 6 6 4"]
     steps:
       - run: echo "OPENBLAS_CORETYPE=Haswell" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7

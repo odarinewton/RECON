@@ -74,3 +74,22 @@ Predictions, fixed now, on the untouched seeds at 2-3-3-1:
 3. `polish` changes the verified count little, and every verified candidate becomes accurate except at most one.
 
 Decision rule: a switch is adopted only if it gains accurate teachers on the untouched seeds at two sizes or more and loses none of the sizes by more than 2.
+
+## Output-response signatures (written before the run)
+At a kink of a last-hidden-layer unit the Jacobian jumps by (that unit's output weights) times
+(its gradient). The response direction is therefore the same at every kink of the unit. The
+extractor measured this column and discarded it. `signature` links pieces that share it (two or
+more outputs) and forbids merging pieces of opposite sign (one output). The idea is related to
+the column-side attribution of vector-output extraction work (arXiv:2609.35487).
+
+Predictions, untouched seeds 1000 to 1039, fixed now:
+1. With one output (2-3-3-1, 3-4-4-1): accurate count within 3 of the baseline; the sign veto is weak.
+2. 4-5-4-2: at least 4 more accurate teachers of 40 than the baseline.
+3. 3-4-4-3 and 5-6-6-4: accurate count at least 1.5 times the baseline.
+
+Failure: no gain at any size with two or more outputs. Then the column does not help assignment
+here and the switch is removed.
+
+Change made after a development-seed check and before any untouched-seed run: linking on the
+signature alone merged unconfirmed first-layer pieces into second-layer units, so a proposed link
+must now also leave a solvable system. The predictions above are unchanged.

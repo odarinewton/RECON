@@ -35,3 +35,14 @@ def test_polishing_recovers_slightly_misplaced_units():
         return np.abs(design @ np.linalg.lstsq(design, y, rcond=None)[0] - y).max()
 
     assert error(polish_features(rough, x, y, iterations=30)) < 0.01 * error(rough)
+
+
+def test_output_signatures_link_units_and_veto_opposite_signs():
+    boundary = np.array([0.6, 0.8, -0.2]) / np.linalg.norm([0.6, 0.8, -0.2])
+    planes = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
+    two_outputs = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+    groups = bend_components(planes, boundary[None, :], 1e-6, signatures=two_outputs)
+    assert sorted(sorted(g) for g in groups) == [[0, 1], [2]]
+    related = np.stack([planes[0], (planes[0] + boundary) / np.linalg.norm(planes[0] + boundary)])
+    opposite = np.array([[1.0], [-1.0]])
+    assert len(bend_components(related, boundary[None, :], 1e-6, signatures=opposite)) == 2

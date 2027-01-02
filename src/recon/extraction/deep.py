@@ -68,6 +68,8 @@ class DeepReluConfig(SearchSettings):
     retest_rejected: bool = False
     consistent_merge: bool = False
     polish_iterations: int = 0
+    signature_link: bool = False
+    signature_tolerance: float = 1e-4
 
     def __post_init__(self) -> None:
         SearchSettings.__post_init__(self)
@@ -155,6 +157,7 @@ class _Kinks:
 
     points: list[FloatArray]
     normals: list[FloatArray]
+    columns: list[FloatArray]
 
     def arrays(self, dimension: int) -> tuple[FloatArray, FloatArray]:
         if not self.points:
@@ -175,7 +178,7 @@ def extract_relu_network(
         raise ValueError("input_dimension must be at least 2: bends need a plane to cross")
     counted = CountingOracle(oracle, budget=settings.query_budget)
     rng = np.random.default_rng(settings.seed)
-    kinks = _Kinks([], [])
+    kinks = _Kinks([], [], [])
     confirmed: list[FloatArray] = []
     rejected: list[tuple[FloatArray, int]] = []
     starts = np.empty((0, input_dimension))
@@ -239,6 +242,7 @@ def _search(
         for jump in probe_segment(oracle, segment, settings.probe):
             kinks.points.append(jump.point)
             kinks.normals.append(jump.normal)
+            kinks.columns.append(jump.column)
         if len(kinks.points) > settings.max_kinks:
             raise ExtractionError(
                 f"more than {settings.max_kinks} kinks: the oracle looks smooth, noisy or "
@@ -249,7 +253,11 @@ def _search(
 
 def _pieces(kinks: _Kinks, dimension: int, settings: DeepReluConfig) -> list[Piece]:
     points, normals = kinks.arrays(dimension)
-    pieces = cluster_pieces(points, normals, settings.match_tolerance) if len(points) else []
+    pieces = (
+        cluster_pieces(points, normals, settings.match_tolerance, np.stack(kinks.columns))
+        if len(points)
+        else []
+    )
     if len(pieces) > settings.max_pieces:
         raise ExtractionError(
             f"{len(pieces)} distinct boundary planes exceed max_pieces={settings.max_pieces}: "
@@ -404,8 +412,18 @@ def _second_layer_subspaces(
             members = [remaining[index] for index in group]
             return neuron_subspace(members, first, settings.rank_tolerance) is not None
 
-        accept = consistent if settings.consistent_merge else None
-        for component in bend_components(planes, boundaries, settings.match_tolerance, accept):
+        accept = consistent if settings.consistent_merge or settings.signature_link else None
+        signatures = None
+        if settings.signature_link:
+            signatures = np.stack([piece.signature for piece in remaining])
+        for component in bend_components(
+            planes,
+            boundaries,
+            settings.match_tolerance,
+            accept,
+            signatures,
+            settings.signature_tolerance,
+        ):
             members = [remaining[index] for index in component]
             basis = neuron_subspace(members, first, settings.rank_tolerance)
             if basis is None:

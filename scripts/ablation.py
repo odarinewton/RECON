@@ -23,6 +23,13 @@ VARIANTS = {
     "merge": {"consistent_merge": True},
     "polish": {"polish_iterations": 30},
     "all": {"retest_rejected": True, "consistent_merge": True, "polish_iterations": 30},
+    "signature": {"signature_link": True},
+    "signature_all": {
+        "signature_link": True,
+        "retest_rejected": True,
+        "consistent_merge": True,
+        "polish_iterations": 30,
+    },
 }
 SPLITS = {"dev": range(0, 20), "test": range(1000, 1040)}
 ACCURATE = 1e-5  # max error divided by the output standard deviation
