@@ -45,3 +45,13 @@ Predictions, fixed now, from geometry (a line crosses a cap of relative diameter
 2. **Structure check, 4-input teacher:** about 97% at 1e-1, 45% at 1e-2, and under 10% at 1e-3 and below.
 3. **Structure check, 2-input teacher:** about 100% at 1e-1, 88% at 1e-2, 47% at 1e-3 and 18% at 1e-4.
 4. **Decision rule:** if the structure check beats the point check at any `f` of 1e-3 or below, the geometric model is wrong. If it does not, the structure check is kept only for boundary precision and is not presented as protection against missed regions.
+
+## Value-fit effort (written before the run)
+Question: is a value fit that does not converge a matter of too few random restarts? Restarts cost computation, not oracle queries, so this is the cheapest lever on the most common mid-size failure (10 of 17 and 12 of 17 rejected runs at 3→4→4→1 and 4→5→4→2). The same teachers and seeds are rerun with 100 restarts in place of 20, everything else unchanged, under the pinned kernel.
+
+Predictions, fixed now:
+1. **Conversion:** between 10% and 40% of the runs that were rejected with a non-converged fit become verified. It is not higher because a fit cannot converge when the second-layer units were merged or missed, whatever the restarts.
+2. **No regression:** every seed that verified with 20 restarts still verifies.
+3. **Cost:** median wall-clock per teacher grows by less than a factor of five.
+
+Decision rule: under 10% conversion, local minima are not the bottleneck and effort moves to assignment (merged units, first-layer classification). Over 40%, the default restart count is raised. A conversion in between is reported and the default is raised only if the cost is acceptable.

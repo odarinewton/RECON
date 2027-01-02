@@ -8,7 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from recon import __version__
-from recon.experiments.deep_extraction import run_deep_trial
+from recon.experiments.deep_extraction import config_overrides, run_deep_trial
 from recon.experiments.manifest import BenchmarkSpec, canonical_json, software_record
 from recon.experiments.methods import METHODS
 from recon.experiments.nonlinear_mlp import run_nonlinear_benchmark
@@ -134,10 +134,15 @@ def _orientation_command(args: argparse.Namespace) -> int:
 
 
 def _deep_extraction_command(args: argparse.Namespace) -> int:
-    trials = [run_deep_trial(seed=seed, layer_sizes=tuple(args.sizes)) for seed in args.seeds]
+    overrides = config_overrides(args.config)
+    trials = [
+        run_deep_trial(seed=seed, layer_sizes=tuple(args.sizes), overrides=overrides)
+        for seed in args.seeds
+    ]
     record = {
         "experiment": "two_hidden_layer_relu_extraction",
         "architecture": list(args.sizes),
+        "config": overrides,
         "software": software_record(),
         "trials": [asdict(trial) for trial in trials],
     }
@@ -217,6 +222,13 @@ def main() -> None:
     )
     deep.add_argument("--sizes", type=int, nargs="+", default=[4, 5, 4, 2])
     deep.add_argument("--seeds", type=int, nargs="+", default=list(range(10)))
+    deep.add_argument(
+        "--config",
+        nargs="*",
+        default=[],
+        metavar="KEY=VALUE",
+        help="override DeepReluConfig fields",
+    )
     deep.set_defaults(handler=_deep_extraction_command)
 
     power = experiment_commands.add_parser(

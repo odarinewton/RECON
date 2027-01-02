@@ -2,7 +2,7 @@ name: Experiments
 
 # Longer benchmarks on GitHub's runners. Start one either from the Actions tab, or by
 # pushing a branch named `run/<anything>` whose commit contains experiments/run.json
-# ({"sizes": [...], "seeds": [...]}). Results are committed to a new branch
+# ({"sizes": [...], "seeds": [...], optionally "config": {...} and "tag": "..."}). Results are committed to a new branch
 # `results/<run id>`; nothing is pushed to main.
 on:
   push:
@@ -43,12 +43,14 @@ jobs:
           else
             echo "SIZES=$INPUT_SIZES" >> "$GITHUB_ENV"
             echo "SEEDS=$INPUT_SEEDS" >> "$GITHUB_ENV"
+            echo "CONFIG=" >> "$GITHUB_ENV"
+            echo "TAG=" >> "$GITHUB_ENV"
           fi
       - name: Run
         run: |
-          name="deep-$(echo "$SIZES" | tr ' ' '-')"
+          name="deep-$(echo "$SIZES" | tr ' ' '-')${TAG:+-$TAG}"
           mkdir -p results
-          recon experiment deep-extraction --sizes $SIZES --seeds $SEEDS > "results/$name.json"
+          recon experiment deep-extraction --sizes $SIZES --seeds $SEEDS --config $CONFIG > "results/$name.json"
       - name: Publish results to a branch
         run: |
           git config user.name "github-actions"

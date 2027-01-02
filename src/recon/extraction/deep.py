@@ -62,6 +62,8 @@ class DeepReluConfig(SearchSettings):
     max_kinks: int = 20_000
     max_pieces: int = 600
     max_free_coordinates: int = 400
+    fit_restarts: int = 20
+    fit_iterations: int = 60
 
     def __post_init__(self) -> None:
         SearchSettings.__post_init__(self)
@@ -72,6 +74,8 @@ class DeepReluConfig(SearchSettings):
             <= 0
         ):
             raise ValueError("size limits and rank_tolerance must be positive")
+        if min(self.fit_restarts, self.fit_iterations) < 1:
+            raise ValueError("fit_restarts and fit_iterations must be positive")
         if not 0.0 < self.confirm_fraction <= 1.0:
             raise ValueError("confirm_fraction must lie in (0, 1]")
         if not 1 <= self.min_valid_probes <= self.persistence_probes:
@@ -335,7 +339,15 @@ def _candidate(
     if bases:
         samples = 12 * (len(bases) + first.dimension) + 100
         x = rng.uniform(-settings.radius, settings.radius, (samples, dimension))
-        fitted = fit_in_subspaces(first, bases, x, oracle(x), rng)
+        fitted = fit_in_subspaces(
+            first,
+            bases,
+            x,
+            oracle(x),
+            rng,
+            restarts=settings.fit_restarts,
+            iterations=settings.fit_iterations,
+        )
         rows, rms = list(fitted.rows), fitted.rms_error
     full = first.extended(np.stack(rows)) if rows else first
     return _Candidate(full, (len(confirmed), len(rows)), free, rms, inconsistent)
