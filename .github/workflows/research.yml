@@ -4,8 +4,6 @@ on:
     branches: ["research/**"]
 permissions:
   contents: write
-env:
-  OPENBLAS_CORETYPE: Haswell
 jobs:
   ablation:
     runs-on: ubuntu-latest
@@ -16,6 +14,7 @@ jobs:
         variant: [baseline, retest, merge, polish, all]
         sizes: ["2 3 3 1", "3 4 4 1", "4 5 4 2"]
     steps:
+      - run: echo "OPENBLAS_CORETYPE=Haswell" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version-file: .python-version}
