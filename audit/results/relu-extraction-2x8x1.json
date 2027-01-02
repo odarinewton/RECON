@@ -1,0 +1,111 @@
+{
+  "architecture": [
+    2,
+    8,
+    1
+  ],
+  "experiment": "one_hidden_relu_extraction",
+  "software": {
+    "blas": "scipy-openblas 0.3.34.106.0",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "machine": "x86_64",
+    "numpy": "2.5.4",
+    "openblas_coretype": "Haswell",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "recon": "0.2.0",
+    "source_sha256": "dd7a2009341b4c02e7b48684a6ba44ced0e5513c2bdbbda16da84c2c50eb09d8"
+  },
+  "trials": [
+    {
+      "extraction_mse": 1.4773324828072e-18,
+      "failure": null,
+      "gradient_fit_mse": 0.000612376342241957,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 6549,
+      "seed": 0
+    },
+    {
+      "extraction_mse": 1.2551732598567785e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.037671822592344736,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 5385,
+      "seed": 1
+    },
+    {
+      "extraction_mse": 1.0124119170454766e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.005553237663172784,
+      "hidden_units_found": 7,
+      "hidden_units_true": 8,
+      "oracle_queries": 5069,
+      "seed": 2
+    },
+    {
+      "extraction_mse": 6.57545448213923e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.00231886573102222,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 8149,
+      "seed": 3
+    },
+    {
+      "extraction_mse": null,
+      "failure": "verification failed: max error 1.771e-01, 0 kink mismatches with 7 units after 310 lines and 19978 queries",
+      "gradient_fit_mse": null,
+      "hidden_units_found": null,
+      "hidden_units_true": 8,
+      "oracle_queries": null,
+      "seed": 4
+    },
+    {
+      "extraction_mse": 2.1530131750147256e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.0008092231304394375,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 4872,
+      "seed": 5
+    },
+    {
+      "extraction_mse": 8.911988133126263e-20,
+      "failure": null,
+      "gradient_fit_mse": 0.011576564941880394,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 4895,
+      "seed": 6
+    },
+    {
+      "extraction_mse": 5.140458067686798e-20,
+      "failure": null,
+      "gradient_fit_mse": 0.005051133460553778,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 6352,
+      "seed": 7
+    },
+    {
+      "extraction_mse": 3.364247162124215e-09,
+      "failure": null,
+      "gradient_fit_mse": 0.0008828777998486583,
+      "hidden_units_found": 8,
+      "hidden_units_true": 8,
+      "oracle_queries": 10384,
+      "seed": 8
+    },
+    {
+      "extraction_mse": 6.11189190274717e-19,
+      "failure": null,
+      "gradient_fit_mse": 0.0012138458243588293,
+      "hidden_units_found": 6,
+      "hidden_units_true": 8,
+      "oracle_queries": 4859,
+      "seed": 9
+    }
+  ]
+}

@@ -1,0 +1,4816 @@
+{
+  "experiment": "last_layer_orientation",
+  "software": {
+    "blas": "scipy-openblas 0.3.34.106.0",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "machine": "x86_64",
+    "numpy": "2.5.4",
+    "openblas_coretype": "Haswell",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "recon": "0.2.0",
+    "source_sha256": "dd7a2009341b4c02e7b48684a6ba44ced0e5513c2bdbbda16da84c2c50eb09d8"
+  },
+  "trials": [
+    {
+      "activation": "relu",
+      "fit_error": 7.549516567451064e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 0,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 4.929390229335695e-14,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 1,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 5.329070518200751e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 2,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.1086244689504383e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 3,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 7.105427357601002e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 4,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 5,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 2
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.1102230246251565e-14,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 6,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 7,
+      "unidentifiable_one_sided": 3,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 8,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.1546319456101628e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 9,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.4416913763379853e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 10,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 4.884981308350689e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 11,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.55351295663786e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 12,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 13,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 14,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.509903313490213e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 15,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 7.105427357601002e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 16,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 9.325873406851315e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 17,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.831068712794149e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 18,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.552713678800501e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 19,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 2
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.2878587085651816e-14,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 20,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 21,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.3322676295501878e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 22,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 23,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.6653345369377348e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 24,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 5.6066262743570405e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 25,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 26,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.1324274851176597e-14,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 27,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 5.329070518200751e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 28,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 29,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 1,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 30,
+      "unidentifiable_one_sided": 4,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 31,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.3306690738754696e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 32,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 4.9960036108132044e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 33,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.7755575615628914e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 34,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.3766765505351941e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 35,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 36,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.9976021664879227e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 37,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.5091040356528538e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 38,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 8.43769498715119e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 39,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 9.43689570931383e-16,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 40,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 41,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 42,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.552713678800501e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 43,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 8.881784197001252e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 44,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 45,
+      "unidentifiable_one_sided": 3,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 5.662137425588298e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 46,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "relu",
+      "fit_error": 3.2862601528904634e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 47,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 48,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "relu",
+      "fit_error": 8.215650382226158e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 49,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 7.993605777301127e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 0,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.730349362740526e-14,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 1,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.9317880628477724e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 2,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 4.551914400963142e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 3,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 7.105427357601002e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 4,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 3
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 5,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 6,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.3306690738754696e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 7,
+      "unidentifiable_one_sided": 3,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.4424906541753444e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 8,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 5.329070518200751e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 9,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 10,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 6.439293542825908e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 11,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.3314683517128287e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 12,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 13,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 4.218847493575595e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 14,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.0658141036401503e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 15,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 16,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 17,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 18,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 4.163336342344337e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 19,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 2
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 20,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.164135620181696e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 21,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.4210854715202004e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 22,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.6653345369377348e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 23,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 24,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 25,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.942091015256665e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 26,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 6.8833827526759706e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 27,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.199040866595169e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 28,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 29,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 2,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 30,
+      "unidentifiable_one_sided": 4,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 4.6629367034256575e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 31,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.6653345369377348e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 32,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.4424906541753444e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 33,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 2.609024107869118e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 34,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 5.773159728050814e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 35,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 36,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.0531133177191805e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 37,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 3.774758283725532e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 38,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 39,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.3322676295501878e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 40,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.509903313490213e-14,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 41,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.3322676295501878e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 42,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 8.43769498715119e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 43,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.5987211554602254e-14,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 44,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 3,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 45,
+      "unidentifiable_one_sided": 3,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 5.773159728050814e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 46,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 47,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 5.440092820663267e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 48,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "leaky_relu",
+      "fit_error": 1.1102230246251565e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 49,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.3322676295501878e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 0,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.7763568394002505e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 1,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.509903313490213e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 2,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 3.4416913763379853e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 3,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.0658141036401503e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 4,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 7.105427357601002e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 5,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 9.769962616701378e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 6,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 3.3306690738754696e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 7,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 3.4416913763379853e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 8,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 9,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.7200464103316335e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 10,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 11,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.7755575615628914e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 12,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 3.3306690738754696e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 13,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 8.992806499463768e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 14,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.5987211554602254e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 15,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 7.105427357601002e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 16,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 5.10702591327572e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 17,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 8.326672684688674e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 18,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 8.881784197001252e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 19,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 20,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 21,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 8.881784197001252e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 22,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.4432899320127035e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 23,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 1
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 24,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 7.549516567451064e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 25,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 3.219646771412954e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 26,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 5.551115123125783e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 27,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.5987211554602254e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 28,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 7.549516567451064e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 29,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 4.884981308350689e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 30,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 31,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 4.3298697960381105e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 32,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 33,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 34,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.0103029524088925e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 35,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.6201263381153694e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 36,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 37,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 7.549516567451064e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 38,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.042810365310288e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 39,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 40,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.3322676295501878e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 41,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 42,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.4210854715202004e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 43,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.865174681370263e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 44,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.176836406102666e-14,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 45,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 6.994405055138486e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 46,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.2434497875801753e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 47,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 48,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "softplus",
+      "fit_error": 1.709743457922741e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 49,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.0658141036401503e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 0,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 7.194245199571014e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 1,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.4416913763379853e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 2,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.8318679906315083e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 3,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 4,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 5,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 6,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 7,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 8,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.930988785010413e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 9,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.8596235662471372e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 10,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 4.884981308350689e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 11,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.6861512186494565e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 12,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.3029134982598407e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 13,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.774758283725532e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 14,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 15,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 16,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 5.995204332975845e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 17,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.3861802251067274e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 18,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 19,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 20,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 21,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.552713678800501e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 22,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.0539125955565396e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 23,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.3314683517128287e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 24,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 4.551914400963142e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 25,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.609024107869118e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 26,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.021405182655144e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 27,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 5.329070518200751e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 28,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.1086244689504383e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 29,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 0,
+      "identified_correct": 4,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 30,
+      "unidentifiable_one_sided": 2,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.774758283725532e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 31,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.9976021664879227e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 32,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 7.327471962526033e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 33,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 34,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 4.6629367034256575e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 35,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 4.9960036108132044e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 36,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.4424906541753444e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 37,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.1086244689504383e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 38,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 5.329070518200751e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 39,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 8.881784197001252e-16,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 40,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.774758283725532e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 41,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 42,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 43,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.4210854715202004e-14,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 44,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 8.659739592076221e-15,
+      "gauge": 0,
+      "identified_correct": 5,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 45,
+      "unidentifiable_one_sided": 1,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 5.773159728050814e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 46,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 1.687538997430238e-14,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 47,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 3.885780586188048e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 48,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "silu",
+      "fit_error": 5.329070518200751e-15,
+      "gauge": 0,
+      "identified_correct": 6,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 49,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 6.217248937900877e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 0,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 1,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 2,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.6653345369377348e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 3,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 4,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 4.440892098500626e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 5,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 4.884981308350689e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 6,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 7.771561172376096e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 7,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 8,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.2212453270876722e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 9,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.3322676295501878e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 10,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 11,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 8.881784197001252e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 12,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 13,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.3322676295501878e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 14,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 15,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.7755575615628914e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 16,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 17,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 18,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.4424906541753444e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 19,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 3.1086244689504383e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 20,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.4432899320127035e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 21,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 5.773159728050814e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 22,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.4988010832439613e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 23,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 24,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 8.881784197001252e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 25,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.2212453270876722e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 26,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 27,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.220446049250313e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 28,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 3.1086244689504383e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 29,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.4424906541753444e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 30,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.4424906541753444e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 31,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.2212453270876722e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 32,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 8.881784197001252e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 33,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 34,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 35,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 3.1086244689504383e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 36,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.1094237467877974e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 37,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.3869795029440866e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 38,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 39,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 7.216449660063518e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 40,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 41,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 8.881784197001252e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 42,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 3.1086244689504383e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 43,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 5.773159728050814e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 44,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.9984014443252818e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 45,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 46,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.2212453270876722e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 47,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.0547118733938987e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 48,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "tanh",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 49,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 0,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 6.661338147750939e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 1,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 2,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 7.494005416219807e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 3,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 4,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 5,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 4.884981308350689e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 6,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.4424906541753444e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 7,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.4849232954361469e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 8,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.3322676295501878e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 9,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 7.771561172376096e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 10,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 11,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 4.440892098500626e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 12,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.1102230246251565e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 13,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 14,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.3322676295501878e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 15,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 16,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 17,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.4988010832439613e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 18,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.6653345369377348e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 19,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 20,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 9.43689570931383e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 21,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 22,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.4432899320127035e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 23,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.1102230246251565e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 24,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 7.216449660063518e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 25,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 6.38378239159465e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 26,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.1102230246251565e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 27,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 3.9968028886505635e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 28,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.55351295663786e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 29,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 8.881784197001252e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 30,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.4432899320127035e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 31,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.609823385706477e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 32,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 5.551115123125783e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 33,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.3322676295501878e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 34,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.1094237467877974e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 35,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 36,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 6.661338147750939e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 37,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 6.661338147750939e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 38,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 39,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 3.885780586188048e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 40,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 9.992007221626409e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 41,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 8.881784197001252e-16,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 42,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 43,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.7763568394002505e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 44,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.886579864025407e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 45,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 46,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 1.5543122344752192e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 47,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.1094237467877974e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 48,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    },
+    {
+      "activation": "sigmoid",
+      "fit_error": 2.6645352591003757e-15,
+      "gauge": 6,
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "layer_sizes": [
+        5,
+        8,
+        6,
+        1
+      ],
+      "seed": 49,
+      "unidentifiable_one_sided": 0,
+      "unidentifiable_other": 0
+    }
+  ]
+}
