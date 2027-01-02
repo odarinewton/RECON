@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RECON — Relational Reconstruction of Neural Networks. Interrogating black-box models through controlled input-output observations.">
+  <meta name="theme-color" content="#101820">
+  <title>RECON — Explore the behaviour of black-box models</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="RECON home"><span class="brand-mark">R</span><span>RECON<small>RELATIONAL RECONSTRUCTION OF NEURAL NETWORKS</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a><a href="#results">Results</a><a href="#research">Research</a><a href="#documentation">Documentation</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/odarinewton/RECON" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> AN OPEN RESEARCH PROJECT</p>
+        <h1>Understand a model<br>by <em>questioning</em> it.</h1>
+        <p class="hero-lede">RECON investigates what a neural network does by querying its observable behaviour and reconstructing an inspectable candidate model.</p>
+        <p class="hero-note">Not training the original. Not guessing its hidden weights. Studying the function it exposes.</p>
+        <div class="hero-actions"><a class="button primary" href="#how">Explore the method <span>↓</span></a><a class="button secondary" href="#results">See experimental evidence</a></div>
+      </div>
+      <div class="hero-art" aria-label="Conceptual diagram of a black-box model being queried and an inspectable candidate being reconstructed">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="model-box oracle"><span class="mini-label">ORACLE</span><div class="neural" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><strong></strong></div><span>Black-box model</span></div>
+        <div class="query-line"><span>INPUT</span><b>→</b><span>OUTPUT</span></div>
+        <div class="model-box candidate"><span class="mini-label">CANDIDATE</span><div class="candidate-glyph" aria-hidden="true">ƒ̂</div><span>Inspectable model</span></div>
+        <div class="art-caption">OBSERVE · INFER · VERIFY</div>
+      </div>
+    </section>
+
+    <section class="intro-band">
+      <div class="section-wrap intro-grid"><p class="eyebrow">THE IDEA</p><h2>A model can be useful<br>without being visible.</h2><p>Many models are available only through an API, a vendor service or a callable function. You can send an input and receive an output, but you cannot inspect the implementation. RECON asks whether carefully chosen observations can constrain a candidate model that can be examined independently.</p></div>
+    </section>
+
+    <section class="section-wrap section-block" id="how">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE METHOD</p><h2>From questions to an<br>inspectable candidate.</h2></div><p class="section-summary">Select a stage. Follow the information as it moves through the research pipeline.</p></div>
+      <div class="method-layout">
+        <div class="pipeline" role="tablist" aria-label="RECON research pipeline">
+          <button class="stage active" role="tab" aria-selected="true" aria-controls="stage-detail" data-stage="0"><span>01</span><b>Interrogate</b><small>Ask the existing model</small></button>
+          <button class="stage" role="tab" aria-selected="false" aria-controls="stage-detail" data-stage="1"><span>02</span><b>Represent</b><small>Record observations</small></button>
+          <button class="stage" role="tab" aria-selected="false" aria-controls="stage-detail" data-stage="2"><span>03</span><b>Relate</b><small>Construct relationships</small></button>
+          <button class="stage" role="tab" aria-selected="false" aria-controls="stage-detail" data-stage="3"><span>04</span><b>Infer</b><small>Constrain a candidate</small></button>
+          <button class="stage" role="tab" aria-selected="false" aria-controls="stage-detail" data-stage="4"><span>05</span><b>Verify</b><small>Test independently</small></button>
+        </div>
+        <article class="stage-detail" id="stage-detail" role="tabpanel" tabindex="0">
+          <div class="detail-top"><span class="detail-number" id="detail-number">STAGE 01</span><span class="concept-tag">CONCEPTUAL OVERVIEW</span></div>
+          <h3 id="detail-title">Interrogate an existing model</h3>
+          <p id="detail-copy">RECON starts with a callable oracle: a model or function that accepts inputs and returns outputs. It does not need access to the original implementation. Each query is recorded, counted and associated with its provenance.</p>
+          <div class="diagram" aria-label="Input observations are sent to an oracle and outputs are recorded">
+            <div class="diagram-node" id="diagram-left">Input x</div><div class="diagram-arrow">→</div><div class="diagram-core" id="diagram-core">f(x)<small>ORACLE</small></div><div class="diagram-arrow">→</div><div class="diagram-node" id="diagram-right">Observed y</div>
+          </div>
+          <div class="detail-footer"><span id="detail-takeaway">The original model is queried, not modified.</span><button class="next-stage" id="next-stage" type="button">Next stage →</button></div>
+        </article>
+      </div>
+      <p class="method-caveat">The diagram explains the research logic; it is not a live reconstruction or a claim that every model class is currently supported.</p>
+    </section>
+
+    <section class="results-section" id="results">
+      <div class="section-wrap section-block">
+        <div class="section-heading"><div><p class="eyebrow">02 / EXPERIMENTAL EVIDENCE</p><h2>What has been<br>demonstrated so far.</h2></div><p class="section-summary">Results are meaningful only with their conditions, baselines and limitations. These are controlled experiments, not universal performance claims.</p></div>
+        <div class="result-grid">
+          <article class="result-card featured"><div class="result-meta"><span>RELU EXTRACTION</span><span class="status">RECORDED EXPERIMENT</span></div><h3>One-hidden-layer ReLU models</h3><p>For supported synthetic teachers, adaptive extraction achieved very low held-out error in the recorded tests.</p><div class="metric-row"><div><strong>2.4 × 10<sup>−19</sup></strong><small>Median MSE · 2→8→1</small></div><div><strong>10</strong><small>Random seeds</small></div></div><p class="result-context">Compared with 1.7 × 10<sup>−3</sup> for a gradient-fit baseline. The extraction method selected its own queries; the baseline used uniformly random queries and the known architecture. This is not a like-for-like comparison.</p><a class="text-link" href="https://github.com/odarinewton/RECON/blob/main/docs/research/RELU_EXTRACTION_FINDINGS.md">Read findings ↗</a></article>
+          <article class="result-card"><div class="result-meta"><span>ORIENTATION RECOVERY</span><span class="status">RECORDED EXPERIMENT</span></div><h3>Last-hidden-layer orientation</h3><p>On the tested teacher sets, no orientation verdict was wrong across 1,800 units. Unidentifiable cases were reported rather than guessed.</p><div class="metric-row"><div><strong>1,800</strong><small>Units examined</small></div><div><strong>0</strong><small>Wrong verdicts</small></div></div><p class="result-context">Exact float64 oracle; upstream layers supplied. Some activation symmetries are gauge freedoms, and deeper orientation remains unsolved.</p><a class="text-link" href="https://github.com/odarinewton/RECON/blob/main/docs/research/ORIENTATION_FINDINGS.md">Read findings ↗</a></article>
+          <article class="result-card"><div class="result-meta"><span>DEEP EXTRACTION</span><span class="status experimental">EXPERIMENTAL</span></div><h3>Two-hidden-layer ReLU models</h3><p>A prototype can extract and verify some teachers, but success decreases as model size increases.</p><div class="metric-row"><div><strong>11 / 20</strong><small>2→3→3→1 teachers</small></div><div><strong>2 / 10</strong><small>5→6→6→1 teachers</small></div></div><p class="result-context">A prototype, not a general reconstruction method. Main observed failure modes include unit classification errors, merged units and non-convergent value fitting.</p><a class="text-link" href="https://github.com/odarinewton/RECON/blob/main/docs/research/DEEP_EXTRACTION_FINDINGS.md">Read findings ↗</a></article>
+        </div>
+        <div class="results-foot"><p>All figures and experiment records are maintained in the repository. See the README for full settings, comparisons and artifacts.</p><a class="button secondary" href="https://github.com/odarinewton/RECON#results">Browse all results and artifacts ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="research">
+      <div class="section-heading"><div><p class="eyebrow">03 / RESEARCH POSITION</p><h2>Evidence first.<br>Boundaries included.</h2></div><p class="section-summary">The project treats limitations and negative findings as part of the result, not as footnotes.</p></div>
+      <div class="research-grid">
+        <article><span class="card-index">A</span><h3>What RECON is investigating</h3><p>Whether controlled input-output observations and relational structure can constrain functionally similar, inspectable candidate models under explicit assumptions.</p></article>
+        <article><span class="card-index">B</span><h3>What it does not claim</h3><p>Universal reconstruction, automatic architecture discovery, recovery of original weights, or proof of global equivalence from finite verification.</p></article>
+        <article><span class="card-index">C</span><h3>What comes next</h3><p>Matched-budget ablations to separate query selection, relational representation and reconstruction mathematics, alongside noise and verification studies.</p></article>
+      </div>
+      <div class="notice"><strong>Scientific status</strong><p>The relational-vector-graph approach remains a research hypothesis. A fixed-data benchmark found that an all-pairs relation graph added nothing beyond the residual variance of direct fitting. Adaptive local relations are the current direction, with preliminary support in a narrow model class.</p><a href="https://github.com/odarinewton/RECON/blob/main/docs/research/H1B_EXPERIMENT_PLAN.md">See the planned controls ↗</a></div>
+    </section>
+
+    <section class="use-section">
+      <div class="section-wrap section-block"><p class="eyebrow">04 / WHY THIS MATTERS</p><h2>Making opaque behaviour<br>available for examination.</h2>
+        <div class="use-grid">
+          <article><span>01</span><h3>Behavioural understanding</h3><p>Inspect candidate decision boundaries, regions and sensitivities for supported model classes.</p></article>
+          <article><span>02</span><h3>Model auditing</h3><p>Support investigations of potentially harmful behaviour when suitable criteria and contextual evidence exist.</p></article>
+          <article><span>03</span><h3>Security research</h3><p>Study query budgets and model exposure on systems you own or are authorised to test.</p></article>
+          <article><span>04</span><h3>Comparison and replacement</h3><p>Compare a candidate with an original black-box function, or replace supported opaque functions where validated.</p></article>
+        </div>
+        <p class="fine-print">RECON does not independently decide whether a model is ethical or establish discrimination from output differences alone. Ethical conclusions require explicit criteria, relevant context and appropriate validation.</p>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block docs-block" id="documentation">
+      <div class="section-heading"><div><p class="eyebrow">05 / GO DEEPER</p><h2>Follow the evidence<br>to its source.</h2></div><p class="section-summary">The website is the accessible entry point. The repository contains the code, research records, mathematical specifications and reproducibility artifacts.</p></div>
+      <div class="doc-links">
+        <a href="https://github.com/odarinewton/RECON/blob/main/docs/scientific/MATHEMATICAL_SPECIFICATION.md"><span>01</span><b>Mathematical specification</b><small>Formal definitions and equations ↗</small></a>
+        <a href="https://github.com/odarinewton/RECON/blob/main/docs/scientific/ASSUMPTIONS_AND_HYPOTHESES.md"><span>02</span><b>Assumptions and hypotheses</b><small>What is assumed and what is tested ↗</small></a>
+        <a href="https://github.com/odarinewton/RECON/blob/main/docs/architecture/PUBLIC_API.md"><span>03</span><b>Public API</b><small>Software contracts and supported methods ↗</small></a>
+        <a href="https://github.com/odarinewton/RECON/tree/main/artifacts/reports"><span>04</span><b>Experiment artifacts</b><small>Recorded machine-readable evidence ↗</small></a>
+      </div>
+      <div class="closing-cta"><div><p class="eyebrow">OPEN RESEARCH · APACHE 2.0</p><h2>Curiosity is a good<br>place to start.</h2><p>Explore the research, inspect the implementation, or follow the experiments as they develop.</p></div><a class="button primary" href="https://github.com/odarinewton/RECON">Explore RECON on GitHub ↗</a></div>
+    </section>
+  </main>
+  <footer><div class="section-wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark">R</span><span>RECON<small>RELATIONAL RECONSTRUCTION OF NEURAL NETWORKS</small></span></a><p>Research in progress. Claims are bounded by their published evidence.</p><a href="https://github.com/odarinewton/RECON">Repository ↗</a></div></footer>
+</body>
+</html>
