@@ -102,3 +102,23 @@ verification but were wrong on a small region (max error 2e-3 to 8e-2), it rejec
 accurate one. Prediction for the untouched seeds: fewer verified candidates than the baseline, the
 same number of accurate ones or more (the failed check supplies new search starts), and not every
 false acceptance caught.
+
+### Result of the first switch ablation (CI, untouched seeds 1000 to 1039)
+
+Accurate candidates (verified, and max error on 100,000 fresh points at most 1e-5 output standard
+deviations), out of 40 teachers; verified count in brackets. Raw records are in
+`research-results/multilayer-accuracy/`.
+
+| Size | baseline | retest | merge | polish | all three |
+| --- | --- | --- | --- | --- | --- |
+| 2-3-3-1 | 11 (13) | 16 (17) | 12 (14) | 14 (16) | 15 (17) |
+| 3-4-4-1 | 6 (12) | 5 (8) | 7 (13) | 6 (10) | 9 (14) |
+| 4-5-4-2 | 6 (12) | 6 (9) | 14 (20) | 9 (12) | 15 (21) |
+
+- By the decision rule, `consistent_merge`, `polish_iterations` and the three together qualify;
+  `retest_rejected` alone does not (it gains at one size only).
+- The prediction that polishing would leave at most one verified candidate inaccurate was wrong:
+  two to four stayed inaccurate.
+- Many verified candidates are still inaccurate, so the verified count overstates success at these
+  sizes. Report the accurate count.
+- Defaults are unchanged for now: changing them makes the committed records stale.

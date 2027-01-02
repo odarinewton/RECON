@@ -7,7 +7,9 @@ Pull `main` before starting; add a line here when you claim something. Last upda
 
 - Two-hidden-layer accuracy switches in `DeepReluConfig`, all off by default: `retest_rejected`,
   `consistent_merge`, `polish_iterations`, `signature_link`, `replay_check`. Predictions are in the
-  [H1b plan](H1B_EXPERIMENT_PLAN.md); CI results are pending, so none of them is a finding yet.
+  [H1b plan](H1B_EXPERIMENT_PLAN.md); First CI result: the
+  first three together raise accurate recoveries at 4-5-4-2 from 6 to 15 of 40. Results for
+  `signature_link` and `replay_check` are pending.
 - False acceptance: a candidate can pass verification yet be wrong on a small region
   (development seeds: max error 8e-2 on about 3 points in 10,000). The `replay_check` switch rejects
   two of three such cases on development seeds at no query cost; untouched seeds are running in CI.
