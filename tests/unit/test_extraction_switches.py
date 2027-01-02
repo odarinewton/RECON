@@ -2,8 +2,10 @@ import numpy as np
 
 from recon.experiments.deep_extraction import config_overrides
 from recon.extraction.assign import bend_components
+from recon.extraction.deep import DeepReluConfig, _replayed
 from recon.extraction.features import ReluFeatureMap
 from recon.extraction.refine import polish_features
+from recon.extraction.verify import Verification
 
 
 def test_boolean_switches_parse_as_booleans():
@@ -46,3 +48,23 @@ def test_output_signatures_link_units_and_veto_opposite_signs():
     related = np.stack([planes[0], (planes[0] + boundary) / np.linalg.norm(planes[0] + boundary)])
     opposite = np.array([[1.0], [-1.0]])
     assert len(bend_components(related, boundary[None, :], 1e-6, signatures=opposite)) == 2
+
+
+def test_replay_rejects_a_candidate_that_contradicts_an_earlier_answer():
+    passed = Verification(True, 0.0, 10, 0, np.empty((0, 2)))
+    x = np.array([[0.0, 0.0], [1.0, 1.0], [5.0, 5.0]])
+    seen = [(x, x.sum(axis=1, keepdims=True))]
+    settings = DeepReluConfig(replay_check=True)
+
+    def right(inputs):
+        return inputs.sum(axis=1, keepdims=True)
+
+    assert _replayed(passed, right, seen, settings) is passed
+
+    def wrong(inputs):
+        return right(inputs) + (inputs[:, :1] > 0.5)
+
+    verdict = _replayed(passed, wrong, seen, settings)
+    assert not verdict.passed
+    # The point outside the search domain is ignored.
+    assert np.array_equal(verdict.starts, [[1.0, 1.0]])

@@ -37,7 +37,7 @@ from recon.extraction.fit import fit_output_weights
 from recon.extraction.probe import measure_jump, probe_segment, random_segment
 from recon.extraction.refine import fit_in_subspaces, polish_features
 from recon.extraction.settings import SearchSettings
-from recon.extraction.verify import Verification, verify_candidate
+from recon.extraction.verify import Predict, Verification, verify_candidate
 from recon.observation.oracle import CountingOracle
 
 FloatArray = NDArray[np.float64]
@@ -69,6 +69,7 @@ class DeepReluConfig(SearchSettings):
     consistent_merge: bool = False
     polish_iterations: int = 0
     signature_link: bool = False
+    replay_check: bool = False
     signature_tolerance: float = 1e-4
 
     def __post_init__(self) -> None:
@@ -176,6 +177,9 @@ def extract_relu_network(
     settings = config or DeepReluConfig()
     if input_dimension < 2:
         raise ValueError("input_dimension must be at least 2: bends need a plane to cross")
+    seen: list[tuple[FloatArray, FloatArray]] = []
+    if settings.replay_check:
+        oracle = _recording(oracle, seen)
     counted = CountingOracle(oracle, budget=settings.query_budget)
     rng = np.random.default_rng(settings.seed)
     kinks = _Kinks([], [], [])
@@ -195,6 +199,8 @@ def extract_relu_network(
         verdict = verify_candidate(
             counted, candidate.feature_map.predictor(weights), rng, settings, input_dimension
         )
+        if verdict.passed and seen:
+            verdict = _replayed(verdict, candidate.feature_map.predictor(weights), seen, settings)
         if verdict.passed:
             return DeepReluResult(
                 candidate.feature_map,
@@ -207,6 +213,42 @@ def extract_relu_network(
             )
         starts = verdict.starts
     raise DeepExtractionError(_failure_report(verdict, candidate, lines, counted.queries))
+
+
+def _recording(oracle: Oracle, seen: list[tuple[FloatArray, FloatArray]]) -> Oracle:
+    """The same oracle, keeping every query and answer for a later free check."""
+
+    def recorded(inputs: FloatArray) -> FloatArray:
+        outputs = oracle(inputs)
+        seen.append((np.array(inputs, copy=True), np.array(outputs, copy=True)))
+        return outputs
+
+    return recorded
+
+
+def _replayed(
+    verdict: Verification,
+    predict: Predict,
+    seen: list[tuple[FloatArray, FloatArray]],
+    settings: DeepReluConfig,
+) -> Verification:
+    """Reject a candidate that contradicts any answer the oracle already gave in the domain.
+
+    Queries gather around bends, where a wrong candidate is most likely to differ, and
+    comparing against them costs no further query.
+    """
+    x = np.vstack([inputs for inputs, _ in seen])
+    y = np.vstack([outputs.reshape(len(inputs), -1) for inputs, outputs in seen])
+    inside = (np.abs(x) <= settings.radius).all(axis=1)
+    x, y = x[inside], y[inside]
+    errors = np.abs(predict(x).reshape(len(x), -1) - y).max(axis=1)
+    allowed = settings.verification_tolerance * (1.0 + float(np.abs(y).max()))
+    if errors.max() <= allowed:
+        return verdict
+    worst = np.argsort(errors)[::-1][
+        : min(int((errors > allowed).sum()), settings.counterexample_lines)
+    ]
+    return Verification(False, float(errors.max()), verdict.points, 0, x[worst])
 
 
 def _failure_report(

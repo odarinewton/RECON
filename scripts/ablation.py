@@ -24,6 +24,8 @@ VARIANTS = {
     "polish": {"polish_iterations": 30},
     "all": {"retest_rejected": True, "consistent_merge": True, "polish_iterations": 30},
     "signature": {"signature_link": True},
+    "replay": {"replay_check": True},
+    "signature_replay": {"signature_link": True, "replay_check": True},
     "signature_all": {
         "signature_link": True,
         "retest_rejected": True,

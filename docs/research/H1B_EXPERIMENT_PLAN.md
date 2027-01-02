@@ -93,3 +93,12 @@ here and the switch is removed.
 Change made after a development-seed check and before any untouched-seed run: linking on the
 signature alone merged unconfirmed first-layer pieces into second-layer units, so a proposed link
 must now also leave a solvable system. The predictions above are unchanged.
+
+## Addendum: replaying collected queries (`replay_check`, off by default)
+
+Every query made while searching is also a test the final candidate must pass, at no further query
+cost. Seen on development seeds only, 0 to 5 at 4-5-4-2 and 3-4-4-1: of three candidates that passed
+verification but were wrong on a small region (max error 2e-3 to 8e-2), it rejected two and kept the
+accurate one. Prediction for the untouched seeds: fewer verified candidates than the baseline, the
+same number of accurate ones or more (the failed check supplies new search starts), and not every
+false acceptance caught.
