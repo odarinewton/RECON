@@ -8,3 +8,5 @@ This directory records research questions, prior art, experiment plans and relea
 - `MVP_2_ONWARDS_ROADMAP.md`: staged implementation plan with code deliverables, scientific questions, limitations and exit gates.
 
 Every reported result should identify its experiment configuration, observation budget, random seeds, evaluation split, software version and limitations. A roadmap item is not evidence that the proposed capability exists.
+
+[Work in progress](WORK_IN_PROGRESS.md) lists what is currently being worked on.
