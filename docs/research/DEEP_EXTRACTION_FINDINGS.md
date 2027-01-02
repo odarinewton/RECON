@@ -37,3 +37,7 @@ Each rejected run carries a structured report. A run can show several modes, and
 
 ## Limits
 One teacher family, ReLU only, exact oracle, at most two hidden layers and at least two inputs. Twenty seeds per size (ten at the largest) give wide intervals. Teachers with invisible units are included, as a real oracle would have them. Success depends on the BLAS kernel, so numbers recorded under another kernel will differ; with the kernel pinned they reproduce exactly.
+
+## Does more value-fit effort help?
+No. Rerunning 2→3→3→1, 3→4→4→1 and 4→5→4→2 with 100 restarts in place of 20 (same seeds, pinned kernel) verified 9, 3 and 4 of 20 teachers against 11, 3 and 3 before, and none of the 25 runs rejected for a non-converged fit was rescued. The run took about 3.3 times as long. Details, the predictions and how they fared are in the [experiment plan](H1B_EXPERIMENT_PLAN.md); records are in [`deep-extraction-r100/`](../../artifacts/reports/deep-extraction-r100). A non-converged fit is better read as a sign that the units were assigned wrongly than as an optimisation problem.
+

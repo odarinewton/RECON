@@ -55,3 +55,12 @@ Predictions, fixed now:
 3. **Cost:** median wall-clock per teacher grows by less than a factor of five.
 
 Decision rule: under 10% conversion, local minima are not the bottleneck and effort moves to assignment (merged units, first-layer classification). Over 40%, the default restart count is raised. A conversion in between is reported and the default is raised only if the cost is acceptable.
+
+### Outcome of the value-fit effort run
+Records: [`deep-extraction-r100/`](../../artifacts/reports/deep-extraction-r100), with 100 restarts, against the 20-restart records in [`deep-extraction/`](../../artifacts/reports/deep-extraction). The predictions above were committed before the run.
+1. **Conversion: wrong.** 0 of the 25 runs rejected with a non-converged fit became verified (predicted 10% to 40%). Under the decision rule, local minima are not the bottleneck.
+2. **No regression: wrong.** At 2→3→3→1 seeds 0 and 14 verified with 20 restarts and not with 100, while seed 0 at 4→5→4→2 went the other way. Changing the restart count changes the random stream later steps consume, so single outcomes are not monotone in effort. Success counts barely moved: 11 to 9, 3 to 3, 3 to 4 of 20.
+3. **Cost: as predicted.** Runner job time grew 3.2, 3.8 and 3.3 times, under the bound of five.
+
+Reading: a fit that will not converge is mostly a symptom of a wrong structure (merged or missing units), not of too few restarts, because no exact fit exists inside subspaces built from the wrong pieces. The residual of the fit is therefore a usable signal for repairing the structure, which is where effort goes next.
+
