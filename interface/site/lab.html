@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive RECON explainer: query a toy black-box neural function, inspect observations, and understand what finite evidence can establish.">
+  <meta name="theme-color" content="#101820">
+  <title>Interactive query lab — RECON</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <script defer src="assets/js/lab.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="RECON home"><span class="brand-mark">R</span><span>RECON<small>RELATIONAL RECONSTRUCTION OF NEURAL NETWORKS</small></span></a>
+    <nav aria-label="Main navigation"><a href="index.html#how">How it works</a><a href="index.html#results">Results</a><a href="index.html#research">Research</a><a href="index.html#documentation">Documentation</a></nav>
+    <a class="nav-github" href="https://github.com/odarinewton/RECON" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+  <main id="main">
+    <section class="lab-hero">
+      <div class="section-wrap">
+        <p class="eyebrow">INTERACTIVE EXPLAINER / 01</p>
+        <h1>Ask the black box.<br><em>See what you learn.</em></h1>
+        <p>This small, self-contained teaching experiment lets you query a known toy function and inspect the evidence you collect. It illustrates the logic of black-box interrogation—not RECON's extraction algorithm and not a live neural-network reconstruction.</p>
+        <a class="lab-back" href="index.html">← Back to the RECON research overview</a>
+      </div>
+    </section>
+    <section class="section-wrap lab-main">
+      <div class="lab-intro">
+        <div><p class="eyebrow">THE QUESTION</p><h2>How much can a handful of answers tell you?</h2></div>
+        <p>Imagine an oracle that accepts a number x and returns f(x). You cannot inspect its internals. You can choose queries, record answers and test whether a proposed explanation predicts new observations.</p>
+      </div>
+      <div class="lab-workspace">
+        <section class="plot-card" aria-labelledby="plot-title">
+          <div class="plot-head"><div><span class="eyebrow">ORACLE VIEW</span><h3 id="plot-title">Observed behaviour</h3></div><span class="live-tag"><i></i> TOY ORACLE</span></div>
+          <p class="plot-sub">The continuous curve is the hidden function. Dots are the exact answers you have queried.</p>
+          <svg id="plot" viewBox="0 0 720 360" role="img" aria-label="Plot of a toy black-box function with query observations"></svg>
+          <div class="plot-legend"><span><i class="curve-key"></i> Hidden function (shown for teaching)</span><span><i class="point-key"></i> Your observations</span></div>
+          <div class="plot-foot"><span id="observation-count">0 observations</span><span>Input domain: −3 to 3</span></div>
+        </section>
+        <aside class="query-card">
+          <span class="eyebrow">QUERY CONTROLS</span>
+          <h3>Choose an input</h3>
+          <label for="x-input">Input value <output id="x-value">0.00</output></label>
+          <input id="x-input" type="range" min="-3" max="3" step="0.05" value="0">
+          <div class="range-labels"><span>−3</span><span>0</span><span>+3</span></div>
+          <button class="button primary query-button" id="query-button" type="button">Query the oracle ↗</button>
+          <div class="answer-box" aria-live="polite"><span>ORACLE RESPONSE</span><strong id="oracle-answer">—</strong><small id="answer-caption">Choose an input and query the function.</small></div>
+          <div class="query-actions"><button id="sample-button" type="button">Add 5 spread queries</button><button id="reset-button" type="button">Reset observations</button></div>
+          <div class="query-note">The function is deliberately visible in this teaching lab. In a real black-box setting, you would only receive the response to each query.</div>
+        </aside>
+      </div>
+      <section class="lab-reading">
+        <article><span class="read-index">01 / OBSERVE</span><h3>Every query adds a constraint.</h3><p>A query at x = 1.2 gives one observed pair, (1.2, f(1.2)). It constrains any candidate explanation at that input. It does not, by itself, tell you what happens everywhere else.</p></article>
+        <article><span class="read-index">02 / CHOOSE</span><h3>Query placement matters.</h3><p>Repeatedly querying nearly identical inputs may add less information than probing a region where plausible explanations disagree. Query selection is therefore part of the experimental design.</p></article>
+        <article><span class="read-index">03 / VERIFY</span><h3>Keep evaluation separate.</h3><p>Use fresh inputs to test a candidate after it has been inferred. Reusing the same observations for fitting and evaluation can make agreement look stronger than it is.</p></article>
+      </section>
+      <section class="lab-boundary">
+        <div><span class="eyebrow">IMPORTANT BOUNDARY</span><h2>This is a teaching instrument, not a RECON result.</h2></div>
+        <p>The curve and responses in this page are generated by a fixed illustrative function in JavaScript. No RECON model is queried, no candidate is inferred, and no scientific metric is computed. The purpose is to build intuition for observations, query design and finite-evidence limits. Actual methods and measured results are documented in the repository.</p>
+      </section>
+    </section>
+  </main>
+  <footer><div class="section-wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">R</span><span>RECON<small>RELATIONAL RECONSTRUCTION OF NEURAL NETWORKS</small></span></a><p>Research in progress. Claims are bounded by their published evidence.</p><a href="https://github.com/odarinewton/RECON">Repository ↗</a></div></footer>
+</body>
+</html>
