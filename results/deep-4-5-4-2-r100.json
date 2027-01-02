@@ -1,0 +1,477 @@
+{
+  "architecture": [
+    4,
+    5,
+    4,
+    2
+  ],
+  "config": {
+    "fit_restarts": 100
+  },
+  "experiment": "two_hidden_layer_relu_extraction",
+  "software": {
+    "blas": "scipy-openblas 0.3.34.481.7",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "openblas_coretype": "Haswell",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "recon": "0.2.0",
+    "source_sha256": "dd7a2009341b4c02e7b48684a6ba44ced0e5513c2bdbbda16da84c2c50eb09d8"
+  },
+  "trials": [
+    {
+      "failure": null,
+      "found_layers": [
+        6,
+        5
+      ],
+      "heldout_max_error": 6.195177704171329e-10,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": 68518,
+      "report": null,
+      "seed": 0
+    },
+    {
+      "failure": "verification failed: max error 2.194e-02, 0 kink mismatches; 6 first-layer and 4 second-layer units, 9 free coordinates fitted from values (rms 1.1e-10), 0 inconsistent components; 440 lines and 60657 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 6,
+        "fit_rms": 1.0746240250342905e-10,
+        "free_coordinates": 9,
+        "inconsistent_components": 0,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.02193685103469578,
+        "queries": 60657,
+        "second_layer_units": 4
+      },
+      "seed": 1
+    },
+    {
+      "failure": "verification failed: max error 3.630e-01, 0 kink mismatches; 5 first-layer and 3 second-layer units, 3 free coordinates fitted from values (rms 1.6e-10), 0 inconsistent components; 440 lines and 58250 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 1.5682608168603043e-10,
+        "free_coordinates": 3,
+        "inconsistent_components": 0,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.36296093302585364,
+        "queries": 58250,
+        "second_layer_units": 3
+      },
+      "seed": 2
+    },
+    {
+      "failure": "verification failed: max error 2.267e-01, 0 kink mismatches; 5 first-layer and 2 second-layer units, 6 free coordinates fitted from values (rms 7.4e-03), 1 inconsistent components; 440 lines and 73742 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.007389865672770586,
+        "free_coordinates": 6,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.22673197818287028,
+        "queries": 73742,
+        "second_layer_units": 2
+      },
+      "seed": 3
+    },
+    {
+      "failure": "verification failed: max error 2.185e-01, 0 kink mismatches; 5 first-layer and 6 second-layer units, 28 free coordinates fitted from values (rms 2.3e-03), 1 inconsistent components; 440 lines and 62462 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.0022995081890316497,
+        "free_coordinates": 28,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.21853204534011406,
+        "queries": 62462,
+        "second_layer_units": 6
+      },
+      "seed": 4
+    },
+    {
+      "failure": null,
+      "found_layers": [
+        5,
+        2
+      ],
+      "heldout_max_error": 5.809244196797181e-10,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": 15164,
+      "report": null,
+      "seed": 5
+    },
+    {
+      "failure": "verification failed: max error 4.174e-01, 0 kink mismatches; 4 first-layer and 5 second-layer units, 13 free coordinates fitted from values (rms 1.3e-02), 1 inconsistent components; 440 lines and 50107 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 4,
+        "fit_rms": 0.012691015014942535,
+        "free_coordinates": 13,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.41738313391352994,
+        "queries": 50107,
+        "second_layer_units": 5
+      },
+      "seed": 6
+    },
+    {
+      "failure": "verification failed: max error 5.445e+07, 0 kink mismatches; 5 first-layer and 8 second-layer units, 34 free coordinates fitted from values (rms 1.1e-02), 1 inconsistent components; 440 lines and 62316 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.010577416519907703,
+        "free_coordinates": 34,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 54449901.92854143,
+        "queries": 62316,
+        "second_layer_units": 8
+      },
+      "seed": 7
+    },
+    {
+      "failure": "verification failed: max error 1.103e+00, 0 kink mismatches; 5 first-layer and 0 second-layer units, 0 free coordinates fitted from values (rms 0.0e+00), 1 inconsistent components; 440 lines and 72914 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.0,
+        "free_coordinates": 0,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 1.1031935583030767,
+        "queries": 72914,
+        "second_layer_units": 0
+      },
+      "seed": 8
+    },
+    {
+      "failure": "verification failed: max error 9.879e-01, 0 kink mismatches; 5 first-layer and 2 second-layer units, 5 free coordinates fitted from values (rms 5.3e-02), 0 inconsistent components; 440 lines and 63278 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.05316333234077842,
+        "free_coordinates": 5,
+        "inconsistent_components": 0,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.9879446778548263,
+        "queries": 63278,
+        "second_layer_units": 2
+      },
+      "seed": 9
+    },
+    {
+      "failure": "verification failed: max error 4.422e-01, 0 kink mismatches; 1 first-layer and 19 second-layer units, 16 free coordinates fitted from values (rms 3.2e-02), 0 inconsistent components; 440 lines and 51398 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 1,
+        "fit_rms": 0.031923538287962905,
+        "free_coordinates": 16,
+        "inconsistent_components": 0,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.44217529548924595,
+        "queries": 51398,
+        "second_layer_units": 19
+      },
+      "seed": 10
+    },
+    {
+      "failure": "verification failed: max error 3.878e-01, 0 kink mismatches; 4 first-layer and 7 second-layer units, 16 free coordinates fitted from values (rms 3.4e-02), 1 inconsistent components; 440 lines and 68818 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 4,
+        "fit_rms": 0.03376931392538541,
+        "free_coordinates": 16,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.387818022339093,
+        "queries": 68818,
+        "second_layer_units": 7
+      },
+      "seed": 11
+    },
+    {
+      "failure": "verification failed: max error 7.700e-01, 0 kink mismatches; 5 first-layer and 2 second-layer units, 6 free coordinates fitted from values (rms 7.1e-02), 1 inconsistent components; 440 lines and 68522 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.07087509321754659,
+        "free_coordinates": 6,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.7699548584706863,
+        "queries": 68522,
+        "second_layer_units": 2
+      },
+      "seed": 12
+    },
+    {
+      "failure": "verification failed: max error 2.606e-01, 0 kink mismatches; 5 first-layer and 3 second-layer units, 4 free coordinates fitted from values (rms 5.5e-11), 0 inconsistent components; 440 lines and 67908 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 5.502854965821022e-11,
+        "free_coordinates": 4,
+        "inconsistent_components": 0,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.2605924603960921,
+        "queries": 67908,
+        "second_layer_units": 3
+      },
+      "seed": 13
+    },
+    {
+      "failure": "verification failed: max error 1.056e+00, 0 kink mismatches; 5 first-layer and 3 second-layer units, 9 free coordinates fitted from values (rms 3.2e-02), 1 inconsistent components; 440 lines and 70252 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.03209020610409949,
+        "free_coordinates": 9,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 1.0559621116873361,
+        "queries": 70252,
+        "second_layer_units": 3
+      },
+      "seed": 14
+    },
+    {
+      "failure": null,
+      "found_layers": [
+        5,
+        4
+      ],
+      "heldout_max_error": 7.96190668950203e-10,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": 20490,
+      "report": null,
+      "seed": 15
+    },
+    {
+      "failure": "verification failed: max error 2.277e-01, 0 kink mismatches; 3 first-layer and 12 second-layer units, 25 free coordinates fitted from values (rms 1.7e-02), 0 inconsistent components; 440 lines and 61329 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 3,
+        "fit_rms": 0.01690563971628885,
+        "free_coordinates": 25,
+        "inconsistent_components": 0,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.2277492958807269,
+        "queries": 61329,
+        "second_layer_units": 12
+      },
+      "seed": 16
+    },
+    {
+      "failure": "verification failed: max error 2.124e-01, 0 kink mismatches; 5 first-layer and 2 second-layer units, 6 free coordinates fitted from values (rms 1.0e-02), 1 inconsistent components; 440 lines and 74172 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 5,
+        "fit_rms": 0.01006797582426028,
+        "free_coordinates": 6,
+        "inconsistent_components": 1,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.21244375375017888,
+        "queries": 74172,
+        "second_layer_units": 2
+      },
+      "seed": 17
+    },
+    {
+      "failure": null,
+      "found_layers": [
+        5,
+        1
+      ],
+      "heldout_max_error": 3.294664541186876e-10,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": 43851,
+      "report": null,
+      "seed": 18
+    },
+    {
+      "failure": "verification failed: max error 2.779e-01, 0 kink mismatches; 3 first-layer and 6 second-layer units, 8 free coordinates fitted from values (rms 1.7e-02), 0 inconsistent components; 440 lines and 59518 queries",
+      "found_layers": null,
+      "heldout_max_error": null,
+      "layer_sizes": [
+        4,
+        5,
+        4,
+        2
+      ],
+      "oracle_queries": null,
+      "report": {
+        "first_layer_units": 3,
+        "fit_rms": 0.017496093217256,
+        "free_coordinates": 8,
+        "inconsistent_components": 0,
+        "kink_mismatches": 0,
+        "lines": 440,
+        "max_error": 0.27787432166614645,
+        "queries": 59518,
+        "second_layer_units": 6
+      },
+      "seed": 19
+    }
+  ]
+}
